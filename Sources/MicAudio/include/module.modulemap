@@ -1,0 +1,4 @@
+module MicAudio {
+    header "MicAudio.h"
+    export *
+}
