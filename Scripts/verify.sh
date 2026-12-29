@@ -39,7 +39,7 @@ stage="$(mktemp -d "$PWD/build/verify.XXXXXXXX")"
 trap 'rm -rf "$stage"' EXIT
 ditto -x -k dist/PressMic.zip "$stage"
 delivery="$stage/Delivery.noindex"
-test -s "$delivery/使用说明.txt"
+test -s "$delivery/README.txt"
 codesign --verify --strict "$delivery/Deploy"
 ditto -x -k "$delivery/Application.zip" "$stage"
 app="$stage/PressMic.app"

@@ -87,7 +87,7 @@ if [[ "$mode" == release ]]; then
     cp build/PressMicInput.pkg "$delivery/"
     shasum -a 256 build/PressMicInput.pkg | awk '{print $1}' > "$delivery/Package.sha256"
     echo "$driver_version" > "$delivery/Driver.version"
-    cat > "$delivery/使用说明.txt" <<GUIDE
+    cat > "$delivery/README.txt" <<GUIDE
 PressMic $release · 本地预览版 · Apple 芯片 Mac · macOS 26+
 
 本机构建，未做 Apple 公证。请在豆包输入法的语音输入设置中，将免按模式设为右 Option。
