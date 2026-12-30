@@ -12,15 +12,13 @@
 
 ## 2. 从源码构建
 
-v0.1.1 使用本地签名，尚未进行 Developer ID 签名和 Apple 公证。请在本地非同步目录中，用普通用户账号构建。以下命令不安装系统驱动。
+v0.1.2 使用本地签名，尚未进行 Developer ID 签名和 Apple 公证。请解压配套的源码包，进入项目根目录，在本地非同步目录中用普通用户账号构建。以下命令不安装系统驱动。
 
 ```sh
-git clone --depth 1 --branch v0.1.1 https://github.com/DevEverything01/PressMic.git
-cd PressMic
 ./Scripts/build.sh
 ```
 
-已下载源码压缩包的用户可直接在解压后的项目根目录运行 `./Scripts/build.sh`。后续命令均从该目录执行。首次构建若提示找不到 Apple 开发工具，可运行 `xcode-select --install`，完成安装后重试。
+后续命令均从该目录执行。首次构建若提示找不到 Apple 开发工具，可运行 `xcode-select --install`，完成安装后重试。
 
 ### 路径 A · USB 直连
 
@@ -36,7 +34,7 @@ cd PressMic
 需要使用配套的虚拟输入时，执行下面的命令。安装器会请求管理员确认，将应用装入 `/Applications/PressMic.app`，将音频组件装入 `/Library/Audio/Plug-Ins/HAL/PressMicInput.driver`。
 
 ```sh
-./build/Delivery.noindex/Deploy install /Applications 0.1.1
+./build/Delivery.noindex/Deploy install /Applications 0.1.2
 ```
 
 安装器不会重启系统音频服务。若「更多设置」里的音频状态为「待加载」或「待重新加载」，请在方便时重新启动 Mac。系统加载后，空闲时显示「待机」属于正常情况。
@@ -51,7 +49,7 @@ cd PressMic
 
 ## 3. 设置豆包和权限
 
-打开 PressMic 的「豆包设置」，进入「语音输入」。把**免按模式**设成右 Option，与主窗口的「免按快捷键」一致。长按模式可以保留。按上一节的表格选择豆包麦克风。
+点 PressMic 的「豆包设置」。打开成功后，PressMic 会收起自己的窗口，菜单栏监听保持运行。在豆包的「语音输入」里把**免按模式**设成右 Option，与 PressMic 的免按快捷键一致。长按模式可以保留。按上一节的表格选择豆包麦克风。完成后关闭豆包设置，从菜单栏的麦克风图标返回 PressMic。
 
 PressMic 会根据当前连接方式提示所需权限。系统设置路径为「系统设置 → 隐私与安全性」。
 
@@ -76,6 +74,7 @@ USB 直连时，PressMic 无需麦克风权限。豆包输入法使用自己的�
 
 | 现象 | 可以先做什么 |
 | --- | --- |
+| 设置窗口来回切换 | 先关闭豆包的设置窗口。豆包输入法和 PressMic 都可继续运行。重新设置时，一次只打开其中一个窗口。 |
 | 能听写，但按实体键没反应 | 先看「试按」是否收到事件。没有事件时，检查 USB 输入监控、接收器模式或蓝牙占用。有事件时，检查辅助功能，退出试按，并让光标停在输入框内。 |
 | 弹窗出现但没有文字 | 用右 Option 单独测试。检查发射器静音、豆包麦克风选择和 USB 转接权限。虚拟输入需要 PressMic 保持监听。 |
 | 蓝牙显示「音频占用中」 | 将豆包改为「PressMic 听写麦克风」。退出正在使用 DJI 原生通话音频的应用，等待重连。 |

@@ -2,6 +2,43 @@ import AppKit
 import Testing
 @testable import MenuApp
 
+@MainActor @Test func doubaoOpensOnceAndHandsOffOnlyOnSuccess() throws {
+    let domain = "test.PressMic." + UUID().uuidString
+    let defaults = try #require(UserDefaults(suiteName: domain))
+    defer { defaults.removePersistentDomain(forName: domain) }
+    let hub = Hub(defaults: defaults)
+    var events: [String] = []
+    hub.dismissSettings = { events.append("dismiss") }
+    hub.openDoubao { events.append("launch"); return false }
+    #expect(events == ["launch"])
+    #expect(hub.notice != nil)
+    hub.notice = nil
+    events.removeAll()
+    hub.openDoubao { events.append("launch"); return true }
+    #expect(events == ["launch", "dismiss"])
+    #expect(hub.notice == nil)
+    #expect(!hub.paused)
+}
+
+@MainActor @Test func onlyDoubaoSettingsDismissesThePanelAndPracticeStaysIsolated() throws {
+    let domain = "test.PressMic." + UUID().uuidString
+    let defaults = try #require(UserDefaults(suiteName: domain))
+    defer { defaults.removePersistentDomain(forName: domain) }
+    let hub = Hub(defaults: defaults)
+    var dismissals = 0
+    hub.dismissSettings = { dismissals += 1 }
+    hub.applicationActivated(nil)
+    hub.applicationActivated("com.bytedance.inputmethod.doubaoime")
+    hub.applicationActivated("local.pressmic")
+    hub.applicationActivated("com.apple.TextEdit")
+    #expect(dismissals == 0)
+    hub.applicationActivated("com.bytedance.inputmethod.doubaoime.settings")
+    #expect(dismissals == 1)
+    hub.section = .practice
+    hub.applicationActivated("com.bytedance.inputmethod.doubaoime.settings")
+    #expect(hub.practicing && dismissals == 1)
+}
+
 @MainActor @Test func detachedMenuUsesCurrentButtonInScreenCoordinates() {
     for screen in [
         CGRect(x: 0, y: 0, width: 1920, height: 1080),
