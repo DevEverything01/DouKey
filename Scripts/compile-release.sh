@@ -10,7 +10,6 @@ swift_flags=(-target "$target" -swift-version 6 -O -whole-module-optimization -g
              -module-cache-path "$PWD/.build/ReleaseModules.noindex")
 # A newer compiler can build against older SDKs that lack these declarations.
 IFS=. read -r major minor _ <<< "${2:?Missing SDK version}"
-if (( major >= 27 )); then swift_flags+=(-D PRESSMIC_SDK_27); fi
 if (( major > 27 || (major == 27 && ${minor:-0} >= 3) )); then swift_flags+=(-D PRESSMIC_SDK_27_3); fi
 
 # Use a new object directory per build. Wait for all children before the

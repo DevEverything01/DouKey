@@ -80,6 +80,7 @@ final class Hub {
     var allowMultiTap: Bool {
         didSet {
             defaults.set(allowMultiTap, forKey: "allowMultiTap")
+            if let editing, !permits(editing) { self.editing = nil; shortcutIssue = nil }
             input.reset(pace)
         }
     }
@@ -106,15 +107,23 @@ final class Hub {
         !paused && preference.usesBluetooth && link == nil && !audio.nativeBluetooth.isEmpty
             && (preference == .bluetooth || !usbAttached)
     }
-    var doubaoSetup: String {
-        let source: String
-        if preference == .usbDirect {
-            source = audio.receiver.map { "「\($0.name)」" } ?? "USB 接收器"
-        } else {
-            source = nativeOnly ? "系统中已连接的 DJI 麦克风" : "「PressMic 听写麦克风」"
+    var doubaoSource: String {
+        if preference == .usbDirect { return audio.receiver?.name ?? "USB 接收器" }
+        if nativeOnly {
+            return audio.nativeBluetooth.count == 1 ? audio.nativeBluetooth[0] : "DJI 蓝牙麦克风"
         }
-        return "在豆包「语音输入」中将免按模式设为 \(bindings[.dictate].spoken)，麦克风选\(source)。长按模式可以保留。"
+        return VM_DEVICE_NAME
     }
+
+    var displayName: String {
+        if link == .bluetooth { return Microphone.named(deviceName)?.rawValue ?? deviceName }
+        if nativeOnly { return Microphone.named(doubaoSource)?.rawValue ?? doubaoSource }
+        if !preference.usesBluetooth || (usbAttached && preference != .bluetooth) { return "DJI USB 接收器" }
+        return "DJI 麦克风"
+    }
+
+    var enabledGestures: [TapAction] { TapAction.allCases.filter { permits($0) } }
+
     private(set) var audio = AudioRoutes.Snapshot()
     private(set) var accessibility = false
     private(set) var bluetoothAccess = false
@@ -146,24 +155,27 @@ final class Hub {
     var resultIndex = 0
     var editing: TapAction? { didSet { input.cancel() } }
     var shortcutIssue: String?
-    var section: Section {
+    var section: Section = .device {
         didSet {
             guard section != oldValue else { return }
-            defaults.set(section.rawValue, forKey: "lastPane")
             editing = nil
             shortcutIssue = nil
             practicing = section == .practice
         }
     }
-    // Persist the section independently of the displayed title.
-    enum Section: String, CaseIterable {
-        case device = "设备", shortcuts = "快捷键", practice = "试按"
-        var title: String { NSLocalizedString(rawValue, comment: "Settings tab") }
+    enum Section {
+        case device, shortcuts, practice
+        var title: String {
+            switch self {
+            case .device: "PressMic"
+            case .shortcuts: "更多设置"
+            case .practice: "试按配对键"
+            }
+        }
     }
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
-        section = Section(rawValue: defaults.string(forKey: "lastPane") ?? "") ?? .device
         preference = Preference(rawValue: defaults.string(forKey: "link") ?? "") ?? .automatic
         transmitter = defaults.string(forKey: "transmitter") ?? ""
         pace = Pace(rawValue: defaults.integer(forKey: "pace")) ?? .normal
@@ -190,7 +202,7 @@ final class Hub {
     var bluetoothStatus: String {
         if paused { return String(localized: "已暂停") }
         if nativeOnly { return "仅系统音频" }
-        if !bluetoothAccess { return String(localized: "未授权") }
+        if !bluetoothAccess { return "蓝牙未授权" }
         if audio.hfpRunning { return String(localized: "音频占用中") }
         switch radioState {
         case .needsAccess: return String(localized: "未授权")
@@ -207,10 +219,12 @@ final class Hub {
 
     var status: String {
         if paused { return String(localized: "已暂停") }
+        if stream != nil { return streamLabel }
         if let link { return link == .usb ? String(localized: "USB 已连接") : String(localized: "蓝牙已连接") }
         if preference != .bluetooth {
             switch usbInventory {
             case .multiple: return String(localized: "多个 USB 接收器")
+            case .single where audio.receiver == nil: return "未找到 USB 音源"
             case .single where audio.receiver != nil && usbState == .waiting: return "USB 仅音频"
             default: break
             }
@@ -223,9 +237,6 @@ final class Hub {
         }
         return bluetoothStatus
     }
-
-    // The HAL device has one system-wide name, independent of app language.
-    var deviceNameHint: String { String(localized: "系统设备名称：\(VM_DEVICE_NAME)") }
 
     var streamLabel: String {
         if preference == .usbDirect { return "USB 直连" }
@@ -247,59 +258,69 @@ final class Hub {
         }
     }
 
-    var hint: String? {
-        if paused { return nil }
-        if let audioError { return String(localized: "音频传输暂时中断（\(String(audioError))），将自动重试。") }
-        if link == .usb, audio.receiver == nil { return String(localized: "请检查接收器与 USB 数据线。") }
-        if link != nil {
-            if !accessibility { return String(localized: "允许向当前输入框发送快捷键。") }
-            return nil
-        }
-        if preference != .bluetooth, let usbConnectionIssue { return usbConnectionIssue }
-        if nativeOnly { return "蓝牙按键尚未验证。请在豆包中直接选择 DJI 麦克风，按键盘上的免按快捷键开始或结束听写。" }
-        if usbState == .needsAccess { return String(localized: "允许输入监控，以便通过 USB 识别发射器上的配对键。") }
-        if usbState == .busy { return String(localized: "接收器按键暂时不可用，稍后自动重试。") }
-        if preference != .bluetooth && usbAttached && audio.receiver != nil {
-            return "未检测到兼容的 USB 按键。可在豆包中用键盘快捷键听写。"
-        }
-        if !preference.usesBluetooth { return String(localized: "用数据线将接收器接入这台 Mac。") }
-        if audio.hfpRunning { return String(localized: "其他应用正在使用 DJI 蓝牙通话音频，空闲后自动重连。") }
-        if !bluetoothAccess { return String(localized: "允许蓝牙访问以连接 Mic Mini 或 Mini 2。USB 用户可选择「USB 直连豆包」。") }
-        switch radioState {
-        case .ambiguous: return String(localized: "选择一枚发射器，或只保留一枚连接后重新启动监听。")
-        case .poweredOff: return String(localized: "打开系统蓝牙后会自动重连。")
-        case .connecting: return String(localized: "正在确认发射器的配对键数据。")
-        case .retrying: return String(localized: "请保持发射器开机，稍后会自动重连。")
-        case .unsupported: return String(localized: "未找到兼容的 Mic Mini 或 Mini 2 标准串口。")
-        default: return String(localized: "长按配对键约 2 秒，在系统蓝牙设置中连接发射器。")
-        }
+    enum SetupAction: String {
+        case bluetooth = "允许蓝牙"
+        case pair = "连接蓝牙"
+        case hid = "允许输入监控"
+        case access = "允许辅助功能"
+        case microphone = "允许麦克风"
+        case retry = "重新连接"
+        case check = "重新检查"
     }
 
-    var audioHint: String {
-        if preference == .usbDirect { return "由豆包直接读取 USB 接收器。PressMic 只处理按键，无需安装驱动或授予 PressMic 麦克风权限。" }
-        if nativeOnly { return "蓝牙直连系统输入时，无需使用 PressMic 虚拟麦克风。" }
-        switch audio.component {
-        case .missing, .damaged, .mismatch:
-            return String(localized: "请安装与本版配套的 PressMic 听写麦克风，安装后点「重新检查」。")
-        case .unloaded:
-            return String(localized: "组件已安装，系统尚未加载。请在方便时重新启动 Mac。")
-        case .stale:
-            return String(localized: "系统仍在使用旧版组件。请在方便时重新启动 Mac。")
-        case .unavailable:
-            return String(localized: "虚拟麦克风暂不可用，请重新检查或重新安装配套驱动。")
-        case .ready: break
+    // Lead with one actionable issue. Never require the virtual input for direct USB.
+    var setup: (message: String, action: SetupAction?)? {
+        guard !paused else { return nil }
+        if audioError != nil { return ("声音传输中断，正在重试。", .retry) }
+        if nativeOnly { return ("当前蓝牙连接仅支持收音，请用键盘快捷键听写。", nil) }
+        let usingUSB = preference != .bluetooth && link != .bluetooth && (usbAttached || !preference.usesBluetooth)
+        if preference != .bluetooth && link != .bluetooth {
+            if let usbConnectionIssue { return (usbConnectionIssue, .check) }
+            if usingUSB {
+                if !usbAttached { return ("请用数据线接入 USB 接收器。", .check) }
+                if usbState == .needsAccess { return ("允许 PressMic 识别接收器按键。", .hid) }
+                if usbState == .busy { return ("接收器按键正被占用。", .retry) }
+            }
         }
-        if paused && audio.inputReady {
-            return String(localized: "暂停期间 PressMic 听写麦克风保持静音。启动监听后，在豆包中选择「\(VM_DEVICE_NAME)」。")
+        if !usingUSB && link == nil {
+            if !bluetoothAccess { return ("连接 Mic Mini 或 Mini 2 需要蓝牙权限。", .bluetooth) }
+            if audio.hfpRunning { return ("蓝牙通话音频正被占用，空闲后会自动重连。", nil) }
+            switch radioState {
+            case .ambiguous: return ("请在下方选择一支发射器。", nil)
+            case .poweredOff: return ("请在系统设置中打开蓝牙。", .pair)
+            case .connecting: return nil
+            case .retrying, .busy: return ("请保持发射器开机，正在重连。", .retry)
+            case .unsupported: return ("蓝牙按键不可用，可尝试 USB 接收器。", .retry)
+            default: return ("长按配对键约 2 秒，再连接蓝牙。", .pair)
+            }
         }
-        if preference != .bluetooth, usbAttached, !microphoneAllowed {
-            return String(localized: "USB 转接需允许麦克风访问。仅在 PressMic 听写麦克风被使用时读取已识别的 DJI 接收器。")
+        if preference != .usbDirect {
+            switch audio.component {
+            case .missing, .damaged, .mismatch: return ("请安装配套的「PressMic 听写麦克风」。", .check)
+            case .unloaded, .stale: return ("驱动已安装，请重启 Mac 以加载。", .check)
+            case .unavailable: return ("虚拟麦克风暂不可用。", .check)
+            case .ready: break
+            }
+            if usingUSB && !microphoneAllowed { return ("转接 USB 声音需要麦克风权限。", .microphone) }
         }
-        if audio.virtualRunning && stream == nil {
-            return String(localized: "当前没有可用音源，PressMic 听写麦克风保持静音。恢复连接后自动继续。")
+        if usingUSB && link == nil { return ("未检测到兼容按键，可用键盘快捷键听写。", nil) }
+        if showsShortcutAccess && !accessibility { return ("允许 PressMic 触发豆包快捷键。", .access) }
+        if preference != .usbDirect && audio.virtualRunning && stream == nil {
+            return ("虚拟麦克风暂无声音，请检查连接。", .check)
         }
-        if preferDJI { return String(localized: "系统优先使用 DJI。请在豆包里选择「PressMic 听写麦克风」，以便说话时仍能使用配对键。") }
-        return String(localized: "在豆包中选择此输入。按需传输声音，不改系统输入和输出。")
+        return nil
+    }
+
+    func perform(_ action: SetupAction) {
+        switch action {
+        case .bluetooth: grantBluetooth()
+        case .pair: settings("com.apple.BluetoothSettings")
+        case .hid: grantUSB()
+        case .access: grantAccessibility()
+        case .microphone: grantMicrophone()
+        case .retry: reconnect()
+        case .check: refresh(force: true)
+        }
     }
 
     func useDoubaoPreset() {

@@ -12,7 +12,7 @@ struct Panel: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            ForEach(TapAction.allCases, id: \.self) { gesture in
+            ForEach(hub.enabledGestures, id: \.self) { gesture in
                 Button {
                     show(.shortcuts)
                 } label: {
@@ -21,7 +21,6 @@ struct Panel: View {
                         Spacer(minLength: 4)
                         Keycaps(shortcut: hub.bindings[gesture])
                     }
-                    .opacity(hub.permits(gesture) ? 1 : 0.45)
                     .padding(.horizontal, 8)
                     .frame(height: 31)
                     .contentShape(.rect)
@@ -50,10 +49,13 @@ struct Panel: View {
                 }
                 .accessibilityLabel("设备设置")
                 .accessibilityValue(hub.status)
-                .help(hub.hint ?? String(localized: "设备设置"))
+                .help(hub.setup?.message ?? "设备设置")
                 Spacer(minLength: 8)
+                Button { show(.practice) } label: {
+                    Text("试按").frame(minWidth: 36, minHeight: 28).contentShape(.rect)
+                }
                 Button {
-                    show(hub.section)
+                    show(.device)
                 } label: {
                     Image(systemName: "gearshape").frame(width: 28, height: 28)
                 }

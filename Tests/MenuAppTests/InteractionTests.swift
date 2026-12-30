@@ -157,7 +157,7 @@ import RemoteCore
     #expect(Hub(defaults: defaults).bindings[.send] == Shortcut.standard(.send))
 }
 
-@MainActor @Test func reopeningSettingsRestoresPaneWithoutArmingTheTestButton() throws {
+@MainActor @Test func reopeningSettingsStartsOnDeviceWithoutArmingTheTestButton() throws {
     let domain = "test.PressMic." + UUID().uuidString
     let defaults = try #require(UserDefaults(suiteName: domain))
     defer { defaults.removePersistentDomain(forName: domain) }
@@ -165,20 +165,43 @@ import RemoteCore
     let hub = Hub(defaults: defaults)
     #expect(hub.paused)
     #expect(hub.status == "已暂停")
-    #expect(hub.hint == nil)
+    #expect(hub.setup == nil)
     #expect(!hub.showUSB && !hub.showTransmitterPicker)
     let height = hub.settingsSize.height
     hub.preference = .usb
-    #expect(hub.showUSB && hub.settingsSize.height > height)
+    #expect(hub.showUSB && hub.settingsSize.height == height)
     hub.section = .shortcuts
     hub.editing = .send
     hub.section = .practice
     #expect(hub.editing == nil && hub.practicing)
     let reopened = Hub(defaults: defaults)
-    #expect(reopened.section == .practice)
+    #expect(reopened.section == .device)
     #expect(!reopened.practicing)
     #expect(reopened.paused && !reopened.ready)
     #expect(reopened.stream == nil)
+}
+
+@MainActor @Test func compactMenuOnlyShowsEnabledGesturesAndCancelsHiddenRecorders() throws {
+    let domain = "test.PressMic." + UUID().uuidString
+    let defaults = try #require(UserDefaults(suiteName: domain))
+    defer { defaults.removePersistentDomain(forName: domain) }
+    let hub = Hub(defaults: defaults)
+    #expect(hub.enabledGestures == [.dictate])
+    #expect(hub.setup?.action == .bluetooth)
+    hub.preference = .usbDirect
+    #expect(hub.doubaoSource == "USB 接收器")
+    #expect(hub.setup?.action == .check)
+    #expect(hub.setup?.message.contains("USB") == true)
+    hub.section = .shortcuts
+    hub.allowMultiTap = true
+    #expect(hub.enabledGestures == [.dictate, .send, .undo])
+    hub.editing = .send
+    hub.allowMultiTap = false
+    #expect(hub.editing == nil && hub.enabledGestures == [.dictate])
+    hub.section = .practice
+    #expect(hub.practicing)
+    hub.section = .device
+    #expect(!hub.practicing && hub.result == nil)
 }
 
 @MainActor private final class RadioTestClock {

@@ -27,7 +27,7 @@ struct MenuApplication: App {
         .menuBarExtraStyle(.window)
         .commands {
             CommandGroup(replacing: .appSettings) {
-                Button("设置…") { app.show(app.hub.section) }
+                Button("设置…") { app.show(.device) }
                     .keyboardShortcut(",", modifiers: .command)
             }
         }
@@ -54,21 +54,18 @@ final class AppController: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let background =
             reason == keyAELaunchedAsLogInItem || reason == keyAELaunchedAsServiceItem
             || CommandLine.arguments.contains("--background")
-        if CommandLine.arguments.contains("--first-install") {
+        if !background || CommandLine.arguments.contains("--settings") || CommandLine.arguments.contains("--first-install") {
             show(.device)
-        } else if !background || CommandLine.arguments.contains("--settings") {
-            show(hub.section)
         }
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        show(hub.section)
+        show(.device)
         return true
     }
 
     func show(_ section: Hub.Section) {
         hub.section = section
-        hub.practicing = section == .practice
         hub.editing = nil
         hub.shortcutIssue = nil
         if window == nil {
@@ -87,7 +84,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 rootView: SettingsView(hub: hub) { [weak panel] title, size in
                     guard let panel else { return }
                     panel.title = title
-                    // Keep the title bar and tabs stationary as the pane changes.
+                    // Keep the title bar stationary as the pane changes.
                     var frame = panel.frame
                     frame.origin.y = frame.maxY - size.height
                     frame.size = size
@@ -130,7 +127,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     func windowWillClose(_ notification: Notification) {
         hub.editing = nil
-        hub.practicing = false
+        hub.section = .device
     }
 
     func applicationWillTerminate(_ notification: Notification) { hub.stop() }
