@@ -27,7 +27,7 @@ v0.1.3 是本地预览版，使用本地签名，还没有经过 Developer ID �
 
 ### 取得源码
 
-1. [下载豆键主分支源码 ZIP](https://github.com/DevEverything01/DouKey/archive/refs/heads/main.zip)，双击解压。把文件夹放在本机非同步目录，例如「下载」中。已有这个版本的源码可跳过下载。
+1. [下载豆键 v0.1.3 预览版源码 ZIP](https://github.com/DevEverything01/DouKey/archive/4baf7b77a4e137bb60b3fd116a23caedb7f0c730.zip)，双击解压。把文件夹放在本机非同步目录，例如「下载」中。已有这个版本的源码可跳过下载。
 2. 按 `⌘ 空格`，输入「终端」并打开。键入 `cd`，**再敲一个空格**，把解压后的文件夹拖进终端，按回车。
 3. 输入 `ls` 并回车。能看到 `Scripts`、`Sources` 和 `Package.swift`，说明你进对了文件夹。后文命令都在这里执行。
 
