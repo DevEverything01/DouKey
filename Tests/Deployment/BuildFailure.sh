@@ -6,14 +6,14 @@ cd "$(dirname "$0")/../.."
 out="$(mktemp -d "${TMPDIR:-/tmp}/pressmic-fail.XXXXXXXX")"
 trap 'rm -rf "$out"' EXIT
 mkdir -p "$out"/{Scripts,bin,Resources,Driver,Sources/MicAudio/include}
-mkdir -p "$out"/build/{Delivery.noindex,Products.noindex/PressMic.app}
+mkdir -p "$out"/build/{Delivery.noindex,Products.noindex/DouKey.app}
 cp Scripts/{build.sh,compile-release.sh,Deploy.swift} "$out/Scripts/"
 cp Sources/MicAudio/include/MicAudio.h "$out/Sources/MicAudio/include/"
 cp Resources/Info.plist "$out/Resources/"
 cp Driver/Info.plist "$out/Driver/"
 cd "$out"
 echo previous >build/Delivery.noindex/proof
-echo previous >build/Products.noindex/PressMic.app/proof
+echo previous >build/Products.noindex/DouKey.app/proof
 cat >bin/xcrun <<'MOCK'
 #!/bin/bash
 case "$*" in
@@ -49,7 +49,7 @@ for failure in deploy icon media audio core app package; do
     grep -q "probe failed $failure" test.log || { cat test.log; exit 1; }
     [[ "$failure" == package ]] || grep -q 'package-complete' "$trace"
     test "$(cat build/Delivery.noindex/proof)" = previous
-    test "$(cat build/Products.noindex/PressMic.app/proof)" = previous
+    test "$(cat build/Products.noindex/DouKey.app/proof)" = previous
     ! compgen -G 'build/app.*' >/dev/null || exit 1
 done
 echo 'PASS: compiler and packaging failures stop the build and preserve existing products'

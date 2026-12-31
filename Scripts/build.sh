@@ -32,15 +32,15 @@ grep -Fqx "#define VM_DRIVER_VERSION \"$driver_version\"" Sources/MicAudio/inclu
     echo 'Inconsistent audio component versions.' >&2; exit 1
 }
 case "$mode" in
-    release) output=build/Products.noindex/PressMic.app ;;
-    debug) output=build/Products.noindex/PressMicDebug.app ;;
+    release) output=build/Products.noindex/DouKey.app ;;
+    debug) output=build/Products.noindex/DouKeyDebug.app ;;
     *) echo "usage: $0 [debug|release]" >&2; exit 2 ;;
 esac
 mkdir -p build/Products.noindex
 staging="$(mktemp -d "$PWD/build/app.XXXXXXXX")"
 trap 'rm -rf "$staging"' EXIT
 if [[ "$mode" == release ]]; then
-    echo "Building PressMic $release from source" >&2
+    echo "Building DouKey $release from source" >&2
     if ! ./Scripts/compile-release.sh "$staging" "$sdk" >build/compiler.log 2>&1; then
         tail -80 build/compiler.log >&2
         echo 'Build failed. Check free space and the installed Command Line Tools.' >&2
@@ -48,18 +48,18 @@ if [[ "$mode" == release ]]; then
     fi
     products="$staging"
 else
-    swift build -c debug --disable-keychain --product PressMic
+    swift build -c debug --disable-keychain --product DouKey
     products="$(swift build -c debug --disable-keychain --show-bin-path)"
     xcrun swiftc -O Scripts/Icon.swift -o "$staging/Draw"
 fi
-bundle="$staging/PressMic.app"
+bundle="$staging/DouKey.app"
 mkdir -p "$bundle/Contents/"{MacOS,Resources}
-cp "$products/PressMic" "$bundle/Contents/MacOS/"
+cp "$products/DouKey" "$bundle/Contents/MacOS/"
 cp Resources/Info.plist "$bundle/Contents/"
 if [[ "$mode" == release ]]; then
     # Drop local source paths and debug symbols before the final signature.
-    codesign --remove-signature "$bundle/Contents/MacOS/PressMic"
-    xcrun strip -S -x "$bundle/Contents/MacOS/PressMic"
+    codesign --remove-signature "$bundle/Contents/MacOS/DouKey"
+    xcrun strip -S -x "$bundle/Contents/MacOS/DouKey"
 fi
 if [[ "$mode" == debug ]]; then
     plutil -replace CFBundleIdentifier -string local.pressmic.debug "$bundle/Contents/Info.plist"
@@ -88,12 +88,12 @@ if [[ "$mode" == release ]]; then
     shasum -a 256 build/PressMicInput.pkg | awk '{print $1}' > "$delivery/Package.sha256"
     echo "$driver_version" > "$delivery/Driver.version"
     cat > "$delivery/README.txt" <<GUIDE
-PressMic $release · 本地预览版 · Apple 芯片 Mac · macOS 26+
+豆键（DouKey）$release · 本地预览版 · Apple 芯片 Mac · macOS 26+
 
 本机构建，未做 Apple 公证。请在豆包输入法的语音输入设置中，将免按模式设为右 Option。
-请先退出同样在监听这支麦克风的程序。不要同时启动两份 PressMic。
+从 PressMic 升级时，请先关闭旧版的「登录时打开」并退出旧版。
 
-用 USB 接收器时，解压 Application.zip 并打开 PressMic。
+用 USB 接收器时，解压 Application.zip 并打开 DouKey.app（豆键）。
 选择「USB 直连豆包」，在豆包里选实体接收器，无需安装驱动。
 先用「试按」确认实体键有响应。按键需要输入监控，发送快捷键需要辅助功能。
 若接收器只提供音频，请使用键盘快捷键。
@@ -102,7 +102,7 @@ PressMic $release · 本地预览版 · Apple 芯片 Mac · macOS 26+
 保留此目录的所有文件，在终端进入此目录，以普通用户执行下面的安装命令。
 ./Deploy install /Applications $release
 macOS 会请求管理员确认。若驱动尚未加载，请在方便时重启 Mac。
-在豆包里选择「PressMic 听写麦克风」。单击开始听写，再按一次结束。
+在豆包里选择「豆键听写麦克风」。单击开始听写，再按一次结束。
 
 卸载时先停止听写并退出应用。只用了 USB 直连可直接移除应用。
 安装过驱动时，在此目录执行下面的命令。
@@ -113,7 +113,7 @@ GUIDE
     if [[ -e build/Delivery.noindex ]]; then mv build/Delivery.noindex "$staging/previous"; fi
     mv "$delivery" build/
     mkdir -p dist
-    ditto --norsrc --noextattr -c -k --keepParent build/Delivery.noindex dist/PressMic.zip
-    (cd dist && shasum -a 256 PressMic.zip > SHA256SUMS)
+    ditto --norsrc --noextattr -c -k --keepParent build/Delivery.noindex dist/DouKey.zip
+    (cd dist && shasum -a 256 DouKey.zip > SHA256SUMS)
 fi
 echo "$PWD/$output"

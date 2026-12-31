@@ -6,8 +6,8 @@ import Foundation
 @MainActor func exerciseDeployment() throws {
     let fm = FileManager.default
     let root = URL(fileURLWithPath: CommandLine.arguments[0]).deletingLastPathComponent()
-    let previous = root.appendingPathComponent("fixture.noindex/PressMic.app")
-    let target = root.appendingPathComponent("example.noindex/PressMic.app")
+    let previous = root.appendingPathComponent("fixture.noindex/DouKey.app")
+    let target = root.appendingPathComponent("example.noindex/DouKey.app")
     let version = CommandLine.arguments[1]
     enum Failure: Error { case cancelled, unexpected }
 
@@ -30,7 +30,24 @@ import Foundation
     try install(target, version: version, onFreshInstall: open, applyDriver: { _ in })
     guard launches == [target] else { throw Failure.unexpected }
     try fm.removeItem(at: target)
-    try fm.copyItem(at: previous, to: target)
+    let legacy = target.deletingLastPathComponent().appendingPathComponent("PressMic.app")
+    try fm.copyItem(at: previous, to: legacy)
+    do { try install(target, version: version, applyDriver: fail); throw Failure.unexpected }
+    catch Failure.cancelled {}
+    guard fm.contentsEqual(atPath: previous.path, andPath: legacy.path),
+        !fm.fileExists(atPath: target.path) else { throw Failure.unexpected }
+    try install(target, version: version, onFreshInstall: open, applyDriver: { _ in })
+    guard !fm.fileExists(atPath: legacy.path), fm.fileExists(atPath: target.path),
+        launches == [target] else { throw Failure.unexpected }
+    try fm.copyItem(at: previous, to: legacy)
+    do {
+        try install(target, version: version, applyDriver: fail)
+        throw Failure.unexpected
+    } catch let problem where String(describing: problem).contains("PressMic.app 和 DouKey.app") {}
+    guard fm.contentsEqual(atPath: previous.path, andPath: legacy.path),
+        !fm.contentsEqual(atPath: previous.path, andPath: target.path) else { throw Failure.unexpected }
+    try fm.removeItem(at: target)
+    try fm.moveItem(at: legacy, to: target)
     do { try install(target, version: version, applyDriver: fail); throw Failure.unexpected } catch Failure.cancelled
     {}
     guard fm.contentsEqual(atPath: previous.path, andPath: target.path) else { throw Failure.unexpected }

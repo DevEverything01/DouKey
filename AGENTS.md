@@ -1,6 +1,6 @@
-# PressMic 开发入口
+# 豆键（DouKey）开发入口
 
-PressMic 是独立维护的 macOS 菜单栏应用，基于 Misakago/dji-vibe-mic。它把 DJI 配对键转换为快捷键，按需向虚拟麦克风转发声音。豆包输入法负责语音识别和出字。
+豆键是独立维护的 macOS 菜单栏应用，基于 Misakago/dji-vibe-mic。它把 DJI 配对键转换为快捷键，按需向虚拟麦克风转发声音。豆包输入法负责语音识别和出字。
 
 先读 [README](README.md) 和[构建与使用指南](DOCS.md)，再读[设备与实测记录](Docs/Devices.md)及[许可说明](NOTICE.md)。
 

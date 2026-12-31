@@ -145,6 +145,7 @@ final class Hub {
         didSet {
             input.reset(pace)
             result = nil
+            simulatedResult = false
             previewLevel = 0
             writer.showMeter(practicing)
             if oldValue && !practicing { refreshShortcutAccess() }
@@ -153,6 +154,13 @@ final class Hub {
     var taps = 0
     var result: TapAction?
     var previewLevel: Float = 0
+    private(set) var simulatedResult = false
+    var practiceFeedback: String {
+        if taps > 0 { return "已按 \(taps) 次" }
+        guard let result else { return "请短按麦克风上的配对键" }
+        let origin = simulatedResult ? "模拟" : "实体键"
+        return origin + " · " + result.label + " · " + (permits(result) ? result.name : "未启用")
+    }
     var resultIndex = 0
     var editing: TapAction? { didSet { input.cancel() } }
     var shortcutIssue: String?
@@ -168,7 +176,7 @@ final class Hub {
         case device, shortcuts, practice
         var title: String {
             switch self {
-            case .device: "PressMic"
+            case .device: "豆键"
             case .shortcuts: "更多设置"
             case .practice: "试按配对键"
             }
@@ -212,7 +220,7 @@ final class Hub {
         case .connecting: return String(localized: "连接中…")
         case .retrying: return String(localized: "重连中…")
         case .busy: return String(localized: "音频占用中")
-        case .unsupported: return String(localized: "不支持此通道")
+        case .unsupported: return String(localized: "蓝牙按键不可用")
         case .live: return String(localized: "已连接")
         default: return String(localized: "未连接")
         }
@@ -247,13 +255,13 @@ final class Hub {
         switch stream?.source {
         case .bluetooth: return String(localized: "蓝牙输入中")
         case .usb: return String(localized: "USB 输入中")
-        case nil: return String(localized: "静音")
+        case nil: return String(localized: "暂无音频输入")
         }
     }
 
     var usbConnectionIssue: String? {
         switch usbInventory {
-        case .multiple: String(localized: "请只接入一个 USB 接收器。")
+        case .multiple: String(localized: "检测到多个接收器。请只保留要使用的那一个。")
         case .single where audio.receiver == nil: "未找到 USB 音频输入，请检查数据线和接收器模式。"
         default: nil
         }
@@ -272,42 +280,45 @@ final class Hub {
     // Lead with one actionable issue. Never require the virtual input for direct USB.
     var setup: (message: String, action: SetupAction?)? {
         guard !paused else { return nil }
-        if audioError != nil { return ("声音传输中断，正在重试。", .retry) }
-        if nativeOnly { return ("当前蓝牙连接仅支持收音，请用键盘快捷键听写。", nil) }
+        if audioError != nil { return ("声音传输中断，正在重试。请检查麦克风是否开机。", .retry) }
+        if nativeOnly { return ("当前只能收音。请在豆包里选择下方麦克风，用键盘快捷键听写。", nil) }
         let usingUSB = preference != .bluetooth && link != .bluetooth && (usbAttached || !preference.usesBluetooth)
         if preference != .bluetooth && link != .bluetooth {
             if let usbConnectionIssue { return (usbConnectionIssue, .check) }
             if usingUSB {
-                if !usbAttached { return ("请用数据线接入 USB 接收器。", .check) }
-                if usbState == .needsAccess { return ("允许 PressMic 识别接收器按键。", .hid) }
-                if usbState == .busy { return ("接收器按键正被占用。", .retry) }
+                if !usbAttached { return ("请用支持数据传输的 USB 线连接接收器。", .check) }
+                if usbState == .needsAccess { return ("请为豆键开启「输入监控」，以识别配对键。", .hid) }
+                if usbState == .busy { return ("请退出其他监听接收器按键的应用，再重连。", .retry) }
             }
         }
         if !usingUSB && link == nil {
             if !bluetoothAccess { return ("连接 Mic Mini 或 Mini 2 需要蓝牙权限。", .bluetooth) }
-            if audio.hfpRunning { return ("蓝牙通话音频正被占用，空闲后会自动重连。", nil) }
+            if audio.hfpRunning { return ("请停止其他应用的蓝牙通话，或将豆包的麦克风改为「豆键听写麦克风」。", nil) }
             switch radioState {
             case .ambiguous: return ("请在下方选择一支发射器。", nil)
             case .poweredOff: return ("请在系统设置中打开蓝牙。", .pair)
             case .connecting: return nil
-            case .retrying, .busy: return ("请保持发射器开机，正在重连。", .retry)
+            case .retrying, .busy: return ("正在重连，请保持发射器开机并靠近 Mac。", .retry)
             case .unsupported: return ("蓝牙按键不可用，可尝试 USB 接收器。", .retry)
-            default: return ("长按配对键约 2 秒，再连接蓝牙。", .pair)
+            default: return ("长按配对键约 2 秒，再到蓝牙设置中连接麦克风。", .pair)
             }
         }
         if preference != .usbDirect {
             switch audio.component {
-            case .missing, .damaged, .mismatch: return ("请安装配套的「PressMic 听写麦克风」。", .check)
-            case .unloaded, .stale: return ("驱动已安装，请重启 Mac 以加载。", .check)
-            case .unavailable: return ("虚拟麦克风暂不可用。", .check)
+            case .missing: return ("请安装「豆键听写麦克风」。使用接收器时也可改选「USB 直连豆包」。", .check)
+            case .damaged: return ("麦克风驱动损坏，请重新安装豆键配套的驱动。", .check)
+            case .mismatch: return ("驱动版本不匹配，请安装当前版本豆键附带的驱动。", .check)
+            case .unloaded: return ("驱动已安装。请重启 Mac，再到豆包里选择「豆键听写麦克风」。", .check)
+            case .stale: return ("Mac 仍在使用旧驱动。请重启 Mac，加载新版本。", .check)
+            case .unavailable: return ("暂时无法使用虚拟麦克风。请结束听写，再点「重新检查」。", .check)
             case .ready: break
             }
-            if usingUSB && !microphoneAllowed { return ("转接 USB 声音需要麦克风权限。", .microphone) }
+            if usingUSB && !microphoneAllowed { return ("请允许豆键读取接收器的声音，或改选「USB 直连豆包」。", .microphone) }
         }
-        if usingUSB && link == nil { return ("未检测到兼容按键，可用键盘快捷键听写。", nil) }
-        if showsShortcutAccess && !accessibility { return ("允许 PressMic 触发豆包快捷键。", .access) }
+        if usingUSB && link == nil { return ("已找到 USB 音源，暂未识别到配对键。请先用键盘快捷键听写。", nil) }
+        if showsShortcutAccess && !accessibility { return ("请为豆键开启「辅助功能」，以触发豆包听写。", .access) }
         if preference != .usbDirect && audio.virtualRunning && stream == nil {
-            return ("虚拟麦克风暂无声音，请检查连接。", .check)
+            return ("虚拟麦克风暂时收不到声音。请检查发射器和接收器的连接。", .check)
         }
         return nil
     }
@@ -342,7 +353,7 @@ final class Hub {
     func openDoubao(launch: @MainActor () -> Bool = Hub.launchDoubaoSettings) {
         input.cancel()
         guard launch() else {
-            notice = Notice(title: String(localized: "豆包输入法"), detail: String(localized: "请从输入法菜单打开豆包设置。"))
+            notice = Notice(title: String(localized: "豆包输入法"), detail: String(localized: "未能打开设置。请确认已安装豆包输入法，再从菜单栏的输入法菜单进入「豆包设置 → 语音输入」。"))
             return
         }
         dismissSettings()
@@ -369,6 +380,7 @@ final class Hub {
         input.onResult = { [weak self] gesture, focus in
             guard let self else { return }
             if self.practicing {
+                self.simulatedResult = self.input.isSimulating
                 self.result = gesture
                 self.resultIndex += 1
             } else if let focus, self.permits(gesture) {
@@ -665,15 +677,15 @@ final class Hub {
             if SMAppService.mainApp.status == .requiresApproval { SMAppService.openSystemSettingsLoginItems() }
         } catch {
             notice = Notice(
-                title: String(localized: "无法更新登录项"), detail: String(localized: "请将应用移到“应用程序”文件夹，再到系统设置中允许登录时打开。"))
+                title: String(localized: "无法更新登录项"), detail: String(localized: "请将豆键移到「应用程序」文件夹，再到「系统设置 → 通用 → 登录项与扩展」中允许登录时打开。"))
         }
         loginEnabled = SMAppService.mainApp.status == .enabled
     }
 
     func save(_ shortcut: Shortcut, for gesture: TapAction) {
-        guard shortcut.valid else { shortcutIssue = String(localized: "字母或数字请配合修饰键使用。"); return }
+        guard shortcut.valid else { shortcutIssue = String(localized: "请同时按住 Command、Option、Control 或 Shift，再按字母或数字。"); return }
         guard bindings.assign(shortcut, to: gesture) else {
-            shortcutIssue = String(localized: "另一个动作已使用此快捷键。"); return
+            shortcutIssue = String(localized: "这个快捷键已分配给其他动作，请换一个。"); return
         }
         defaults.set(try? JSONEncoder().encode(bindings.stored), forKey: "shortcuts")
         editing = nil
@@ -730,15 +742,29 @@ final class Hub {
 
     var diagnosticSummary: String {
         let os = ProcessInfo.processInfo.operatingSystemVersion
-        let shortcutAccess = showsShortcutAccess ? (accessibility ? "yes" : "no") : "inactive"
-        let permissions = [shortcutAccess] + [bluetoothAccess, usbAccess, microphoneAllowed].map { $0 ? "yes" : "no" }
+        let shortcutAccess = showsShortcutAccess ? (accessibility ? "已允许" : "未允许") : "未检查"
+        let connection = paused ? "已暂停" : link.map { $0 == .usb ? "USB" : "蓝牙" } ?? "未连接"
+        let hid: String = switch usbState {
+        case .off: "未启用"
+        case .waiting: "等待匹配"
+        case .needsAccess: "需要输入监控权限"
+        case .busy: "被占用"
+        case .live: "已匹配"
+        }
+        let source = audio.receiver == nil ? "未找到音源" : "已找到音源"
+        let press = usb.sawPress ? "已收到实体按键" : "未收到实体按键"
+        func permission(_ allowed: Bool) -> String { allowed ? "已允许" : "未允许" }
+        let permissions = [
+            "辅助功能 " + shortcutAccess, "蓝牙 " + permission(bluetoothAccess),
+            "输入监控 " + permission(usbAccess), "麦克风 " + permission(microphoneAllowed),
+        ]
         return [
-            "Version \(version) · macOS \(os.majorVersion).\(os.minorVersion).\(os.patchVersion)",
-            "Link \(paused ? "paused" : (link?.rawValue ?? "offline"))",
-            "USB \(usbInventory.summary) · HID \(usbState) · audio \(audio.receiver != nil) · button \(usb.sawPress)",
-            "Input \(streamLabel) · expected \(VM_DRIVER_VERSION)",
-            "Accessibility/Bluetooth/HID/USB audio " + permissions.joined(separator: "/"),
-            "Retries \(reconnects) · signal gaps \(interruptedReports) · audio errors \(audioFailures)",
+            "豆键 \(version) · macOS \(os.majorVersion).\(os.minorVersion).\(os.patchVersion)",
+            "按键连接 · " + connection,
+            "USB \(usbInventory.summary) · HID \(hid) · \(source) · \(press)",
+            "音频 · \(streamLabel) · 配套驱动 \(VM_DRIVER_VERSION)",
+            permissions.joined(separator: " · "),
+            "重连 \(reconnects) 次 · 信号中断 \(interruptedReports) 次 · 音频错误 \(audioFailures) 次",
         ].joined(separator: "\n")
     }
 

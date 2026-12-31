@@ -41,7 +41,7 @@ xcrun --sdk macosx swiftc "${swift_flags[@]}" -parse-as-library -I Sources/MicAu
 wait "$audio"
 xcrun --sdk macosx swiftc "${swift_flags[@]}" -parse-as-library -I Sources/MicAudio/include -I "$out" -module-name MenuApp \
     -default-isolation MainActor -num-threads 6 Sources/MenuApp/*.swift "$out"/*.o \
-    -framework CoreAudio -Xlinker -dead_strip -o "$out/PressMic"
+    -framework CoreAudio -Xlinker -dead_strip -o "$out/DouKey"
 wait "$deploy"
 wait "$art"
 wait "$package"

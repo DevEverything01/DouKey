@@ -11,6 +11,7 @@ final class Interaction {
     private var focus: Focus?
     private var previewOnly = false
     private var lastSource: Source?
+    var isSimulating: Bool { lastSource == .preview }
     private var pace = Pace.normal
     private var interruptedUntil = 0
     private var warmup: RadioWarmup?

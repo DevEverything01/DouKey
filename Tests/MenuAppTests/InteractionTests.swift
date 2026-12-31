@@ -57,6 +57,23 @@ import RemoteCore
     #expect(fired == [.undo])
 }
 
+@MainActor @Test func practiceIdentifiesSimulatedPressAndClearsItOnExit() async throws {
+    let domain = "test.DouKey." + UUID().uuidString
+    let defaults = try #require(UserDefaults(suiteName: domain))
+    defer { defaults.removePersistentDomain(forName: domain) }
+    let hub = Hub(defaults: defaults)
+    hub.prepareControls()
+    hub.section = .practice
+    hub.tap()
+    try await Task.sleep(for: .milliseconds(650))
+    #expect(hub.practiceFeedback == "模拟 · 单击 · 听写")
+    hub.section = .device
+    #expect(!hub.simulatedResult && hub.result == nil)
+    hub.section = .practice
+    hub.result = .dictate
+    #expect(hub.practiceFeedback == "实体键 · 单击 · 听写")
+}
+
 @MainActor @Test func usbCancelWhileAwaitingThirdTap() async throws {
     let control = Interaction()
     var fired = false
@@ -140,7 +157,7 @@ import RemoteCore
 }
 
 @MainActor @Test func settingsPersistIndependently() throws {
-    let domain = "test.PressMic." + UUID().uuidString
+    let domain = "test.DouKey." + UUID().uuidString
     let defaults = try #require(UserDefaults(suiteName: domain))
     defer { defaults.removePersistentDomain(forName: domain) }
     let first = Hub(defaults: defaults)
@@ -158,7 +175,7 @@ import RemoteCore
 }
 
 @MainActor @Test func reopeningSettingsStartsOnDeviceWithoutArmingTheTestButton() throws {
-    let domain = "test.PressMic." + UUID().uuidString
+    let domain = "test.DouKey." + UUID().uuidString
     let defaults = try #require(UserDefaults(suiteName: domain))
     defer { defaults.removePersistentDomain(forName: domain) }
     defaults.set(true, forKey: "paused")
@@ -182,7 +199,7 @@ import RemoteCore
 }
 
 @MainActor @Test func compactMenuOnlyShowsEnabledGesturesAndCancelsHiddenRecorders() throws {
-    let domain = "test.PressMic." + UUID().uuidString
+    let domain = "test.DouKey." + UUID().uuidString
     let defaults = try #require(UserDefaults(suiteName: domain))
     defer { defaults.removePersistentDomain(forName: domain) }
     let hub = Hub(defaults: defaults)
@@ -315,11 +332,12 @@ import RemoteCore
     prefs.set("PRIVATE_IDENTIFIER",forKey:"transmitter")
     let hub = Hub(defaults:prefs)
     let report = hub.diagnosticSummary
-    #expect(report.contains("Retries 0"))
+    #expect(report.contains("豆键 ") && report.contains("按键连接 · 未连接"))
+    #expect(report.contains("重连 0 次"))
     #expect(!report.contains("PRIVATE_IDENTIFIER"))
     #expect(!report.contains("/Users/"))
     #expect(!report.contains("http"))
-    #expect(report.contains("USB missing · HID off · audio false · button false"))
+    #expect(report.contains("USB 未连接 · HID 未启用 · 未找到音源 · 未收到实体按键"))
     #expect(report.split(separator:"\n").count == 6)
 }
 

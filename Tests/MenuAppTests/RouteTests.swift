@@ -72,7 +72,7 @@ private let receiver = Receiver(uid: "usb-fixture", name: "Wireless Mic Rx")
     #expect(!InputPriority.isMicOutput(name: "F27G50Q", transport: kAudioDeviceTransportTypeHDMI))
     #expect(!InputPriority.isMicOutput(name: "DJI Mic Mini 2-123ABC", transport: kAudioDeviceTransportTypeUSB))
     #expect(InputPriority.isMicOutput(name: "DJI Mic Mini 2S-123ABC", transport: kAudioDeviceTransportTypeBluetooth))
-    #expect(!InputPriority.isMicOutput(name: "PressMic 听写麦克风", transport: kAudioDeviceTransportTypeVirtual))
+    #expect(!InputPriority.isMicOutput(name: "豆键听写麦克风", transport: kAudioDeviceTransportTypeVirtual))
     #expect(Set(InputPriority.selectors).count == 3)
 }
 private let ready = AudioRoutes.Snapshot(
@@ -151,7 +151,7 @@ private let ready = AudioRoutes.Snapshot(
     #expect(Receiver.matches("DJI Mic Mini"))
     #expect(!Receiver.matches("MacBook Air Microphone"))
     #expect(!Receiver.matches("Virtual Wireless Mic Rx"))
-    #expect(!Receiver.matches("PressMic 听写麦克风"))
+    #expect(!Receiver.matches("豆键听写麦克风"))
     #expect(!Receiver.matches("DJI Mic Mini 2 - 123"))
 }
 

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PressMic 图文指南</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>豆键 DouKey 图文指南</title>
 
 <style>
 
@@ -15,7 +15,7 @@ header span a{white-space:nowrap}.agentbar,.agentlinks{display:flex;flex-wrap:wr
 <body>
 
 <header>
-<div><a class="brand" href="#start"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#1166d1"/><path d="M7 14v4m4.5-8v12M16 6v20m4.5-15v10M25 14v4" stroke="white" stroke-width="2.2" stroke-linecap="round"/></svg>PressMic <small>v0.1.2</small></a><span><a href="#start">图文教程</a><a href="#guide">安装指南</a><a href="#guide-常见问题">常见问题</a><a href="#device">设备兼容</a><a href="#agents">For Agents</a></span></div>
+<div><a class="brand" href="#start"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#1166d1"/><path d="M7 14v4m4.5-8v12M16 6v20m4.5-15v10M25 14v4" stroke="white" stroke-width="2.2" stroke-linecap="round"/></svg>豆键 <small>DouKey · v0.1.3</small></a><span><a href="#start">图文教程</a><a href="#guide">安装指南</a><a href="#guide-常见问题">常见问题</a><a href="#device">设备兼容</a><a href="#agents">For Agents</a></span></div>
 </header>
 
 <main>
@@ -30,30 +30,30 @@ header span a{white-space:nowrap}.agentbar,.agentlinks{display:flex;flex-wrap:wr
 <div class="kicker">01　/　第一次听写</div><h1 id="start-用-dji-麦克风说出第一行字">用 DJI 麦克风说出第一行字</h1>
 <p>打开 Mac 自带的「文本编辑」，新建一份空白文稿。今天就用一句 <strong>“今天下午三点开会”</strong> 来试。成功后，这句话会出现在光标处。</p>
 <p><img src="First-Dictation.png" alt="短按一次配对键，等听写窗口出现。说完一句话再按一次，等文字出现。" /></p>
-<p>还没装好 PressMic？先按<a href="#guide-安装前准备">安装指南</a>操作。已经打开了应用，就从下面开始。找不到主窗口时，点 Mac 屏幕顶部的麦克风图标，再点齿轮。</p>
+<p>还没装好豆键？先按<a href="#guide-安装前准备">安装指南</a>操作。已经打开了应用，就从下面开始。找不到主窗口时，点 Mac 屏幕顶部的麦克风图标，再点齿轮。</p>
 <blockquote>
-<p>下图用 PressMic v0.1.2 的界面演示操作。设备连接和试按结果为模拟状态，实际支持情况见<a href="#device">设备记录</a>。</p>
+<p>下图用豆键 v0.1.3 的界面演示操作。设备连接和试按结果为模拟状态，实际支持情况见<a href="#device">设备记录</a>。</p>
 </blockquote>
 <h2 id="start-第一步-接好麦克风">第一步 接好麦克风</h2>
 <p>只选一种方式。有 USB 接收器时，推荐先走 <a href="#start-用-usb-接收器">USB 直连</a>，可以省去安装驱动的步骤。只有 Mic Mini 或 Mic Mini 2 发射器时，跳到<a href="#start-用蓝牙连接">蓝牙连接</a>。</p>
 <h3 id="start-用-usb-接收器">用 USB 接收器</h3>
 <ol type="1">
 <li>用能传数据的 USB 线把接收器接到 Mac。先只接一个接收器，打开一支发射器，确认两者已经配对。</li>
-<li>在 PressMic 的「连接方式」中选 <strong>USB 直连豆包</strong>。按提示允许「输入监控」和「辅助功能」。</li>
-<li>记下「豆包麦克风」一行的名称。图中是 <code>Wireless Microphone RX</code>，你的接收器可能叫别的名字。</li>
+<li>在豆键的「连接方式」中选 <strong>USB 直连豆包</strong>。按提示允许「输入监控」和「辅助功能」。</li>
+<li>记下「在豆包中选择」一行的名称。图中是 <code>Wireless Microphone RX</code>，你的接收器可能叫别的名字。</li>
 </ol>
 <p><img src="USB-Direct.png" alt="USB 直连示例。选择 USB 直连豆包，记下接收器名称，确认快捷键为右 Option。" /></p>
 <p>看到「USB 已连接」后，直接去<a href="#start-第二步-配置豆包">第二步</a>。如果显示「USB 仅音频」，可以先用键盘听写，当前连接还没有可用的实体按键。</p>
 <h3 id="start-用蓝牙连接">用蓝牙连接</h3>
 <ol type="1">
 <li>确认已安装<a href="#guide-安装虚拟麦克风">配套虚拟麦克风</a>。将 Mic Mini 或 Mic Mini 2 发射器切到蓝牙模式，长按配对键约 2 秒，让它进入配对状态。</li>
-<li>在 Mac 的「系统设置 → 蓝牙」中连接发射器。在 PressMic 选 <strong>仅蓝牙</strong>，按提示允许「蓝牙」和「辅助功能」。如果列出多支发射器，选手里这支。</li>
-<li>看到「蓝牙已连接」后，确认「豆包麦克风」一行显示 <strong>PressMic 听写麦克风</strong>。如果显示「音频占用中」，请先<a href="#guide-常见问题">解除占用</a>。</li>
+<li>在 Mac 的「系统设置 → 蓝牙」中连接发射器。在豆键选 <strong>仅蓝牙</strong>，按提示允许「蓝牙」和「辅助功能」。如果列出多支发射器，选手里这支。</li>
+<li>看到「蓝牙已连接」后，确认「在豆包中选择」一行显示 <strong>豆键听写麦克风</strong>。如果显示「音频占用中」，请先<a href="#guide-常见问题">解除占用</a>。</li>
 </ol>
-<p><img src="Bluetooth.png" alt="蓝牙示例。选择仅蓝牙，豆包麦克风一行显示 PressMic 听写麦克风，快捷键为右 Option。" /></p>
+<p><img src="Bluetooth.png" alt="蓝牙示例。选择仅蓝牙，「在豆包中选择」一行显示豆键听写麦克风，快捷键为右 Option。" /></p>
 <p>长按用于配对。接下来听写时，<strong>短按一下就松手</strong>。</p>
 <h2 id="start-第二步-配置豆包">第二步 配置豆包</h2>
-<p>点 PressMic 左下角的 <strong>「豆包设置」</strong>。打开成功后，PressMic 窗口会自动收起，菜单栏继续监听。如果没有打开，从输入法菜单进入豆包设置。</p>
+<p>点豆键左下角的 <strong>「豆包设置」</strong>。打开成功后，豆键窗口会自动收起，菜单栏继续监听。如果没有打开，从输入法菜单进入豆包设置。</p>
 <p>在豆包输入法的「语音输入」里核对两项。</p>
 <div class="scroll"><table>
 <thead>
@@ -67,7 +67,7 @@ header span a{white-space:nowrap}.agentbar,.agentlinks{display:flex;flex-wrap:wr
 <tr>
 <td>麦克风</td>
 <td>第一步记下的接收器名称</td>
-<td><strong>PressMic 听写麦克风</strong></td>
+<td><strong>豆键听写麦克风</strong></td>
 </tr>
 <tr>
 <td>免按模式</td>
@@ -76,13 +76,13 @@ header span a{white-space:nowrap}.agentbar,.agentlinks{display:flex;flex-wrap:wr
 </tr>
 </tbody>
 </table></div>
-<p>PressMic 主窗口的「豆包麦克风」只提示你该选哪个设备。要在<strong>豆包输入法里</strong>完成选择。「免按模式」按一下就能松手，「长按模式」可以保持原样。</p>
+<p>豆键主窗口的「在豆包中选择」只提示你该选哪个设备。要在<strong>豆包输入法里</strong>完成选择。「免按模式」按一下就能松手，「长按模式」可以保持原样。</p>
 <p><strong>先用键盘试一次。</strong> 关掉豆包设置，点一下空白文稿。轻按键盘右侧的 Option，等听写窗口出现，说“今天下午三点开会”，再按一次右 Option。看到文字后，说明豆包能通过所选麦克风听写。没有文字就先<a href="#guide-常见问题">检查声音和快捷键</a>。</p>
 <h2 id="start-第三步-试按实体键">第三步 试按实体键</h2>
-<p>点 Mac 菜单栏的麦克风图标，选 <strong>「试按」</strong>。也可以从 PressMic 主窗口点「试按配对键」。</p>
-<p><img src="Practice.png" alt="试按页面。按实体键后查看单击听写和右 Option，最后点右上角的完成。" /></p>
+<p>点 Mac 菜单栏的麦克风图标，选 <strong>「试按」</strong>。也可以从豆键主窗口点「试按配对键」。</p>
+<p><img src="Practice.png" alt="试按页面。按实体键后确认显示「实体键 · 单击 · 听写」和右 Option，最后点右上角的完成。" /></p>
 <ol type="1">
-<li>短按一下<strong>发射器上的配对键</strong>。页面应显示「单击 · 听写」。点屏幕上的蓝色图标只能模拟按键，不能验证硬件。</li>
+<li>短按一下<strong>发射器上的配对键</strong>。页面应显示「实体键 · 单击 · 听写」。点屏幕上的蓝色图标会显示「模拟 · 单击 · 听写」，只能演示手势，不能验证硬件。</li>
 <li>看结果下方的键帽。默认是「右 ⌥」，应与豆包免按模式一致。</li>
 <li>点右上角 <strong>「完成」</strong>，关掉设置窗口和菜单栏弹窗。试按期间不会发送快捷键。</li>
 </ol>
@@ -93,15 +93,14 @@ header span a{white-space:nowrap}.agentbar,.agentlinks{display:flex;flex-wrap:wr
 <li>说“今天下午三点开会”。</li>
 <li>再短按一次，等文字出现在第二行。</li>
 </ol>
-<p><strong>第二行也有字，就可以去常用应用里试了。</strong> 日常使用只需让 PressMic 在菜单栏保持监听，然后在输入框里重复这三步。</p>
-<p>如果只有第一行有字，先确认已经退出「试按」，PressMic 有「辅助功能」权限，而且光标仍在文稿里。试按也没反应时，按<a href="#guide-常见问题">故障排查表</a>检查连接和权限。</p>
+<p><strong>第二行也有字，就可以去常用应用里试了。</strong> 日常使用只需让豆键在菜单栏保持监听，然后在输入框里重复这三步。</p>
+<p>如果只有第一行有字，先确认已经退出「试按」，豆键有「辅助功能」权限，而且光标仍在文稿里。试按也没反应时，按<a href="#guide-常见问题">故障排查表</a>检查连接和权限。</p>
 <p><a href="#guide-更多设置">了解双击发送、三击撤销和登录时打开 →</a></p>
-
 </section>
 
 <section id="guide">
-<div class="kicker">02　/　安装与设置</div><h1 id="guide-pressmic-安装与使用指南">PressMic 安装与使用指南</h1>
-<p>PressMic 把 DJI 麦克风的配对键变成键盘快捷键。豆包输入法负责听声音、识别语音，再把文字写到光标处。<strong>已经装好应用？直接看<a href="#start">第一次听写</a>。</strong></p>
+<div class="kicker">02　/　安装与设置</div><h1 id="guide-豆键安装与使用指南">豆键安装与使用指南</h1>
+<p>豆键把 DJI 麦克风的配对键变成键盘快捷键。豆包输入法负责听声音、识别语音，再把文字写到光标处。<strong>已经装好应用？直接看<a href="#start">第一次听写</a>。</strong></p>
 <h2 id="guide-安装前准备">安装前准备</h2>
 <ul>
 <li><strong>电脑</strong>　点苹果菜单  →「关于本机」，确认使用 Apple 芯片，系统为 macOS 26 或更高版本。</li>
@@ -112,7 +111,7 @@ header span a{white-space:nowrap}.agentbar,.agentlinks{display:flex;flex-wrap:wr
 <thead>
 <tr>
 <th>你想怎么用</th>
-<th>PressMic 连接方式</th>
+<th>豆键连接方式</th>
 <th>豆包里选哪个麦克风</th>
 <th>配套驱动</th>
 </tr>
@@ -127,30 +126,30 @@ header span a{white-space:nowrap}.agentbar,.agentlinks{display:flex;flex-wrap:wr
 <tr>
 <td>Mic Mini 或 Mini 2 直接连 Mac</td>
 <td>仅蓝牙</td>
-<td>PressMic 听写麦克风</td>
+<td>豆键听写麦克风</td>
 <td>需要</td>
 </tr>
 <tr>
 <td>平时用蓝牙，必要时切到 USB</td>
 <td>蓝牙优先</td>
-<td>PressMic 听写麦克风</td>
+<td>豆键听写麦克风</td>
 <td>需要</td>
 </tr>
 <tr>
 <td>固定用 USB，也想用虚拟输入</td>
 <td>USB 转接至虚拟麦克风</td>
-<td>PressMic 听写麦克风</td>
+<td>豆键听写麦克风</td>
 <td>需要</td>
 </tr>
 </tbody>
 </table></div>
-<p>虚拟麦克风是 PressMic 提供给豆包的一个音频输入。选它以后，豆包从这里接收声音，PressMic 需要保持监听。<strong>只用 USB 直连时，豆包可以直接读取接收器的声音。</strong></p>
-<p>如果以前用过 dji-vibe-mic，请先退出它，关闭它的「登录时打开」，避免两个应用争用按键。旧驱动可以保留。PressMic 会单独保存权限和偏好设置。</p>
+<p>虚拟麦克风是豆键提供给豆包的一个音频输入。选它以后，豆包从这里接收声音，豆键需要保持监听。<strong>只用 USB 直连时，豆包可以直接读取接收器的声音。</strong></p>
+<p>从 PressMic 升级时，请先看<a href="#guide-更新与卸载">升级说明</a>。如果以前用过 dji-vibe-mic，请先退出它，关闭它的「登录时打开」，避免两个应用争用按键。旧驱动可以保留。豆键会单独保存权限和偏好设置。</p>
 <h2 id="guide-从源码构建">从源码构建</h2>
-<p>v0.1.2 是本地预览版，使用本地签名，还没有经过 Developer ID 签名和 Apple 公证的安装包。第一次使用时，需要在自己的 Mac 上把源码构建成应用。</p>
+<p>v0.1.3 是本地预览版，使用本地签名，还没有经过 Developer ID 签名和 Apple 公证的安装包。第一次使用时，需要在自己的 Mac 上把源码构建成应用。</p>
 <h3 id="guide-取得源码">取得源码</h3>
 <ol type="1">
-<li><a href="https://github.com/DevEverything01/PressMic/archive/9bab809a9f82b5bb6539f9f9fe94ab436ec4d35a.zip" target="_blank" rel="noopener">下载 v0.1.2 对应的源码 ZIP</a>，双击解压。把文件夹放在本机非同步目录，例如「下载」中。已有这个版本的源码可跳过下载。</li>
+<li><a href="https://github.com/DevEverything01/DouKey/archive/4baf7b77a4e137bb60b3fd116a23caedb7f0c730.zip" target="_blank" rel="noopener">下载豆键 v0.1.3 预览版源码 ZIP</a>，双击解压。把文件夹放在本机非同步目录，例如「下载」中。已有这个版本的源码可跳过下载。</li>
 <li>按 <code>⌘ 空格</code>，输入「终端」并打开。键入 <code>cd</code>，<strong>再敲一个空格</strong>，把解压后的文件夹拖进终端，按回车。</li>
 <li>输入 <code>ls</code> 并回车。能看到 <code>Scripts</code>、<code>Sources</code> 和 <code>Package.swift</code>，说明你进对了文件夹。后文命令都在这里执行。</li>
 </ol>
@@ -162,13 +161,13 @@ header span a{white-space:nowrap}.agentbar,.agentlinks{display:flex;flex-wrap:wr
 <p>构建成功后，按连接方式<strong>只选下面一条路线</strong>。</p>
 <h3 id="guide-只用-usb-直连">只用 USB 直连</h3>
 <p>运行下面的命令，在访达中定位刚生成的应用。</p>
-<pre class="sh"><code>open -R build/Products.noindex/PressMic.app</code></pre>
-<p>双击 <code>PressMic.app</code> 即可试用。长期使用建议先复制到「应用程序」再打开，避免同时运行两个副本。接下来按<a href="#start-用-usb-接收器">USB 直连图解</a>设置。<strong>可以跳过驱动安装。</strong></p>
+<pre class="sh"><code>open -R build/Products.noindex/DouKey.app</code></pre>
+<p>双击 <code>DouKey.app</code> 即可试用。长期使用建议先复制到「应用程序」再打开，避免同时运行两个副本。接下来按<a href="#start-用-usb-接收器">USB 直连图解</a>设置。<strong>可以跳过驱动安装。</strong></p>
 <h3 id="guide-安装虚拟麦克风">安装虚拟麦克风</h3>
 <p>使用「仅蓝牙」「蓝牙优先」或「USB 转接至虚拟麦克风」时，在刚才的终端里运行下面的命令。</p>
-<pre class="sh"><code>./build/Delivery.noindex/Deploy install /Applications 0.1.2</code></pre>
-<p>按 macOS 提示确认管理员授权。安装器会把应用放在 <code>/Applications/PressMic.app</code>，把音频组件放在 <code>/Library/Audio/Plug-Ins/HAL/PressMicInput.driver</code>。请保留构建目录，卸载时还会用到。</p>
-<p>打开 PressMic，点右上角齿轮，看「更多设置」里的「音频」。</p>
+<pre class="sh"><code>./build/Delivery.noindex/Deploy install /Applications 0.1.3</code></pre>
+<p>按 macOS 提示确认管理员授权。安装器会把应用放在 <code>/Applications/DouKey.app</code>，把音频组件放在 <code>/Library/Audio/Plug-Ins/HAL/PressMicInput.driver</code>。请保留构建目录，卸载时还会用到。</p>
+<p>打开豆键，点右上角齿轮，看「更多设置」里的「音频」。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -191,9 +190,9 @@ header span a{white-space:nowrap}.agentbar,.agentlinks{display:flex;flex-wrap:wr
 </tr>
 </tbody>
 </table></div>
-<p>用蓝牙时，接着看<a href="#start-用蓝牙连接">蓝牙连接图解</a>。用 USB 转接时，接入一套接收器，选「USB 转接至虚拟麦克风」，按提示允许麦克风访问，再到豆包选 <strong>PressMic 听写麦克风</strong>。如果列表中还有「听写麦克风」，请认准带 PressMic 前缀的那项。</p>
+<p>用蓝牙时，接着看<a href="#start-用蓝牙连接">蓝牙连接图解</a>。用 USB 转接时，接入一套接收器，选「USB 转接至虚拟麦克风」，按提示允许麦克风访问，再到豆包选 <strong>豆键听写麦克风</strong>。如果列表中还有「听写麦克风」，请认准「豆键听写麦克风」。</p>
 <h2 id="guide-权限与首次听写">权限与首次听写</h2>
-<p>在「系统设置 → 隐私与安全性」中可以检查下列权限。按 PressMic 主窗口的提示逐项开启即可。</p>
+<p>在「系统设置 → 隐私与安全性」中可以检查下列权限。按豆键主窗口的提示逐项开启即可。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -220,22 +219,22 @@ header span a{white-space:nowrap}.agentbar,.agentlinks{display:flex;flex-wrap:wr
 </tr>
 <tr>
 <td>麦克风</td>
-<td>PressMic 转接 USB 声音</td>
+<td>豆键转接 USB 声音</td>
 <td>读取接收器音频，转发到虚拟麦克风</td>
 </tr>
 </tbody>
 </table></div>
-<p>USB 直连时，PressMic 无需麦克风权限。豆包输入法仍需要自己的麦克风权限。</p>
+<p>USB 直连时，豆键无需麦克风权限。豆包输入法仍需要自己的麦克风权限。</p>
 <p>接好设备后，点「豆包设置」，在「语音输入」中选择<a href="#guide-安装前准备">连接方式表</a>里对应的麦克风，把<strong>免按模式</strong>设成右 Option（⌥）。先用键盘试出字，再用「试按」确认配对键，最后退出试按，在空白文稿里做一次完整听写。<a href="#start-第二步-配置豆包">跟着图一步一步操作 →</a></p>
 <p><img src="First-Dictation.png" alt="配对键听写流程。短按开始，等窗口出现后说话，再短按一次结束。" /></p>
 <h2 id="guide-更多设置">更多设置</h2>
-<p>点 Mac 菜单栏的麦克风图标，再点齿轮，打开 PressMic 主窗口。再点主窗口右上角的齿轮，就能看到下面的页面。</p>
+<p>点 Mac 菜单栏的麦克风图标，再点齿轮，打开豆键主窗口。再点主窗口右上角的齿轮，就能看到下面的页面。</p>
 <p><img src="Settings.png" alt="更多设置示例。依次标出快捷键、连击开关、避免 DJI 播放声音的开关，以及重新连接和复制诊断信息。" /></p>
-<p><em>图中为 v0.1.2 的模拟状态。使用 USB 直连时，「音频」会显示「USB 直连」。</em></p>
+<p><em>图中为 v0.1.3 的模拟状态。使用 USB 直连时，「音频」会显示「USB 直连」。</em></p>
 <ul>
 <li><strong>单击听写</strong>默认开启。点「单击」右边的键帽，再按想用的快捷键。按 <code>Esc</code> 取消。改完请同步修改豆包的免按模式。</li>
 <li><strong>双击发送，三击撤销</strong>默认关闭。打开后，双击默认按回车，三击默认按 <code>⌘ Z</code>。部分应用会直接发送消息，部分发射器双击会切换连接模式。请先在空白文稿测试。开启连击会延后单击响应，可以调整「连击间隔」。</li>
-<li><strong>优先使用 DJI 输入，避免用它播放</strong>默认关闭。若连接 DJI 后电脑没声音，可按需开启。只有一个候选输入时，PressMic 会优先选用它。若输出或提示音切到 DJI 蓝牙麦克风，PressMic 会尝试切回内置扬声器。系统仍会列出该蓝牙输出。</li>
+<li><strong>优先使用 DJI 输入，避免用它播放</strong>默认关闭。若连接 DJI 后电脑没声音，可按需开启。只有一个候选输入时，豆键会优先选用它。若输出或提示音切到 DJI 蓝牙麦克风，豆键会尝试切回内置扬声器。系统仍会列出该蓝牙输出。</li>
 <li><strong>登录时打开</strong>适合日常使用。建议先将应用放到「应用程序」文件夹。登录后从菜单栏麦克风图标进入设置。</li>
 </ul>
 <h2 id="guide-常见问题">常见问题</h2>
@@ -249,12 +248,12 @@ header span a{white-space:nowrap}.agentbar,.agentlinks{display:flex;flex-wrap:wr
 </thead>
 <tbody>
 <tr>
-<td>找不到 PressMic 窗口</td>
+<td>找不到豆键窗口</td>
 <td>点屏幕顶部的麦克风图标，再点齿轮。若显示「已暂停」，点「继续监听」。</td>
 </tr>
 <tr>
-<td>豆包设置打开后 PressMic 消失了</td>
-<td>v0.1.2 会自动收起窗口，监听继续运行。关掉豆包设置后再从菜单栏返回。若两个窗口反复切换，先关掉豆包设置，并检查是否还在运行旧版。</td>
+<td>豆包设置打开后豆键消失了</td>
+<td>豆键会自动收起窗口，监听继续运行。关掉豆包设置后再从菜单栏返回。若两个窗口反复切换，先关掉豆包设置，并检查是否还在运行旧版。</td>
 </tr>
 <tr>
 <td>按右 Option 没有听写窗口</td>
@@ -262,19 +261,19 @@ header span a{white-space:nowrap}.agentbar,.agentlinks{display:flex;flex-wrap:wr
 </tr>
 <tr>
 <td>有听写窗口却没有文字</td>
-<td>检查发射器是否静音、豆包选的麦克风和豆包的麦克风权限。用 USB 转接时，再检查 PressMic 的麦克风权限。</td>
+<td>检查发射器是否静音、豆包选的麦克风和豆包的麦克风权限。用 USB 转接时，再检查豆键的麦克风权限。</td>
 </tr>
 <tr>
 <td>蓝牙显示「音频占用中」</td>
-<td>豆包改选「PressMic 听写麦克风」，退出占用 DJI 蓝牙通话音频的应用，等待重连。</td>
+<td>豆包改选「豆键听写麦克风」，退出占用 DJI 蓝牙通话音频的应用，等待重连。</td>
 </tr>
 <tr>
 <td>显示「USB 仅音频」或「仅系统音频」</td>
 <td>当前连接可以尝试键盘听写，实体键尚不可用。按<a href="#device-不安装驱动也能复测-usb">设备复测步骤</a>检查 USB 接收器，或查阅<a href="#device-蓝牙">蓝牙支持范围</a>。</td>
 </tr>
 <tr>
-<td>试按没反应</td>
-<td>确认按的是发射器实体键。USB 检查输入监控、数据线和接收器模式，蓝牙检查是否被占用。多支发射器时手动选一支，USB 只留一个接收器。</td>
+<td>试按只显示「模拟」或没反应</td>
+<td>请按发射器上的实体键。屏幕图标只演示手势，收到硬件按键后会显示「实体键」。USB 检查输入监控、数据线和接收器模式，蓝牙检查是否被占用。多支发射器时手动选一支，USB 只留一个接收器。</td>
 </tr>
 <tr>
 <td>试按有结果，实际听写没反应</td>
@@ -285,26 +284,31 @@ header span a{white-space:nowrap}.agentbar,.agentlinks{display:flex;flex-wrap:wr
 <td>关闭连击，再比较配对键和键盘右 Option 的响应。蓝牙传输和豆包弹窗也需要时间。</td>
 </tr>
 <tr>
-<td>退出 PressMic 后豆包没声音</td>
+<td>退出豆键后豆包没声音</td>
 <td>把豆包麦克风从虚拟输入改回「自动检测」或可用的物理输入。</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="guide-隐私与反馈">隐私与反馈</h2>
-<p>PressMic 不保存录音、不上传语音，也不读取输入框正文。只有音频应用使用虚拟麦克风时才转发声音。豆包如何处理语音，由豆包的设置和服务条款决定。</p>
-<p>仍有问题时，进入「更多设置」点 <strong>「复制诊断信息」</strong>。摘要只复制到本机剪贴板。检查内容后再提交 <a href="https://github.com/DevEverything01/PressMic/issues/new" target="_blank" rel="noopener">GitHub Issue</a>。建议附上发射器与接收器型号、固件、macOS 和豆包版本、连接方式、试按结果及键盘听写结果。请勿提交设备地址、序列号、私密文稿或原始录音。</p>
+<p>豆键不保存录音、不上传语音，也不读取输入框正文。只有音频应用使用虚拟麦克风时才转发声音。豆包如何处理语音，由豆包的设置和服务条款决定。</p>
+<p>仍有问题时，进入「更多设置」点 <strong>「复制诊断信息」</strong>。摘要只复制到本机剪贴板。检查内容后再提交 <a href="https://github.com/DevEverything01/DouKey/issues/new" target="_blank" rel="noopener">GitHub Issue</a>。建议附上发射器与接收器型号、固件、macOS 和豆包版本、连接方式、试按结果及键盘听写结果。请勿提交设备地址、序列号、私密文稿或原始录音。</p>
 <h2 id="guide-更新与卸载">更新与卸载</h2>
-<p>更新前停止听写，退出旧版。用新版源码重新构建，按新版文档复制应用或安装配套驱动。再次打开后，在「更多设置」底部核对版本号。</p>
-<p>卸载前，把豆包麦克风改回「自动检测」或常用的物理输入。关闭 PressMic 的「登录时打开」，再从菜单栏退出应用。</p>
+<p><strong>从 PressMic 升级到豆键（DouKey）</strong>，请先停止听写，关闭旧版的「登录时打开」并退出，然后用新版源码重新构建。</p>
 <ul>
-<li><strong>只用过 USB 直连</strong>　删除自己复制的 <code>PressMic.app</code> 即可。</li>
+<li>只用 USB 直连时，把旧版移出「应用程序」，再复制 <code>DouKey.app</code>。</li>
+<li>使用虚拟麦克风时，直接运行上面的<a href="#guide-安装虚拟麦克风">安装命令</a>。安装器会检查并替换 <code>/Applications/PressMic.app</code>，保留原来的驱动目录。若新旧两个应用都在「应用程序」中，请先把旧版移出再重试。</li>
+<li>若豆包仍显示「PressMic 听写麦克风」，请检查驱动是否已更新，必要时重启 Mac。然后在豆包里重新选择「豆键听写麦克风」。</li>
+</ul>
+<p>豆键沿用原来的偏好设置标识。升级后请在「更多设置」核对版本号和快捷键，按需重新开启「登录时打开」。如果 macOS 提示重新授权，请为当前使用的豆键副本授权。</p>
+<p>卸载前，把豆包麦克风改回「自动检测」或常用的物理输入。关闭豆键的「登录时打开」，再从菜单栏退出应用。</p>
+<ul>
+<li><strong>只用过 USB 直连</strong>　删除自己复制的 <code>DouKey.app</code> 即可。</li>
 <li><strong>安装过配套驱动</strong>　回到构建时的项目目录，执行下面的命令。按系统提示授权，卸载器会移除应用和驱动。若虚拟输入仍在列表中，请稍后重启 Mac。</li>
 </ul>
 <pre class="sh"><code>./build/Delivery.noindex/Deploy uninstall /Applications</code></pre>
 <h2 id="guide-开发与致谢">开发与致谢</h2>
 <p>开发入口见 <a href="#agents">For Agents</a>。<code>./Scripts/verify.sh</code> 会执行离线检查、构建并校验交付包，不会安装驱动。实机验证范围见<a href="#device">设备记录</a>。</p>
-<p>感谢 <a href="https://github.com/Misakago/dji-vibe-mic" target="_blank" rel="noopener">Misakago/dji-vibe-mic</a> 提供原始实现。PressMic 的修改和第三方依赖见 <a href="https://github.com/DevEverything01/PressMic/blob/main/NOTICE.md">NOTICE.md</a>。</p>
-
+<p>感谢 <a href="https://github.com/Misakago/dji-vibe-mic" target="_blank" rel="noopener">Misakago/dji-vibe-mic</a> 提供原始实现。豆键的修改和第三方依赖见 <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/NOTICE.md">NOTICE.md</a>。</p>
 </section>
 
 <section id="device">
@@ -357,7 +361,7 @@ header span a{white-space:nowrap}.agentbar,.agentlinks{display:flex;flex-wrap:wr
 <p>按键和声音是两条独立路径。蓝牙通过系统已配对设备的标准串口收取数据，USB 通过接收器的 HID 消费控制接口收取按键。两种路径共用手势去重、焦点检查和豆包快捷键。虚拟输入输出单声道 48 kHz 浮点音频。USB 直连时不创建音频转发会话。</p>
 <h3 id="device-蓝牙">蓝牙</h3>
 <ul>
-<li>Mic Mini 一代沿用<a href="https://github.com/Misakago/dji-vibe-mic/blob/489cf9e89ef4b862ee30d209efa4cc8e6e625ce2/Docs/WireEvidence.md" target="_blank" rel="noopener">上游记录</a>和<a href="https://github.com/DevEverything01/PressMic/blob/main/Docs/MicMiniConstraints.json">协议约束</a>。<a href="https://github.com/DevEverything01/PressMic/blob/main/Docs/DJIReferences.csv">资料索引</a>中的文件名用于定位原始文档，仓库不含 PDF。</li>
+<li>Mic Mini 一代沿用<a href="https://github.com/Misakago/dji-vibe-mic/blob/489cf9e89ef4b862ee30d209efa4cc8e6e625ce2/Docs/WireEvidence.md" target="_blank" rel="noopener">上游记录</a>和<a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Docs/MicMiniConstraints.json">协议约束</a>。<a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Docs/DJIReferences.csv">资料索引</a>中的文件名用于定位原始文档，仓库不含 PDF。</li>
 <li>Mic Mini 2 的前身版本已在一台 Mac 上跑通配对键、声音和豆包输入。独立版使用新标识和独立驱动，需要重新验收。可参考 <a href="https://dl.djicdn.com/downloads/MIC_MINI_2/20260421/UM/DJIMICMINI2_um_zh-cn.pdf" target="_blank" rel="noopener">Mini 2 用户手册</a>。</li>
 <li>只对符合 Mini 或 Mini 2 名称规则、仅公布一个标准串口且通道为 12 的设备开启解析。收到有效且新鲜的状态报告后才启用按键。蓝牙通话音频占用时，先释放串口。切勿把 Mini 的数据格式直接套在其他型号上。</li>
 <li>对于 Mini 2S、Mic 2、Mic 3，只有 macOS 暴露了已识别的蓝牙音频输入，才提示用户在豆包里选用。不能据此推断实体键可用。</li>
@@ -405,8 +409,8 @@ header span a{white-space:nowrap}.agentbar,.agentlinks{display:flex;flex-wrap:wr
 <ol type="1">
 <li>先用豆包和键盘右 Option 测试接收器音频。若无声音，先检查数据线、发射器静音状态和豆包所选音源。</li>
 <li>打开应用，选「USB 直连豆包」。如有提示，允许输入监控。只接一套接收器，启动一支发射器。</li>
-<li>点「试按配对键」。按实体键三次，每次间隔两秒。记录每次是否显示单击、系统音量是否意外改变。屏幕图标的模拟按键不能作为实测证据。</li>
-<li>点「完成」返回，点右上角齿轮，选「复制诊断信息」。USB 行的 audio 表示存在唯一候选音源，HID live 表示匹配按键接口，button true 表示本次连接确实收到过按下事件。它们分别不代表音质、听写准确性或延迟。</li>
+<li>点「试按配对键」。按实体键三次，每次间隔两秒。记录每次是否显示「实体键 · 单击 · 听写」、系统音量是否意外改变。屏幕图标的模拟按键不能作为实测证据。</li>
+<li>点「完成」返回，点右上角齿轮，选「复制诊断信息」。USB 行的 「已找到音源」表示存在唯一候选输入，「HID 已匹配」表示找到了按键接口，「已收到实体按键」表示本次连接收到了按下事件。它们分别不代表音质、听写准确性或延迟。</li>
 <li>需要验证实际出字时，允许辅助功能，关闭设置窗口，在空白文稿完成三次开始、说话、结束。断开重连再试一次，检查是否重复触发、是否切错扬声器。测试时保持双击发送关闭。</li>
 </ol>
 <p><strong>可分享的信息</strong>包括发射器和接收器型号、固件版本、声道模式、macOS 与豆包版本、诊断摘要、实测结果。请勿发送设备地址、序列号、原始录音、文稿或系统全量日志。确认同一组合的按键与出字后，再更新兼容表。</p>
@@ -414,14 +418,13 @@ header span a{white-space:nowrap}.agentbar,.agentlinks{display:flex;flex-wrap:wr
 <ul>
 <li><code>./Scripts/verify.sh</code> 在隔离环境中跑 Swift 测试、模拟驱动主机、签名、依赖和安装器文件操作检查。安装器测试使用临时目标和模拟驱动操作，不代表真实管理员安装成功。</li>
 <li><code>./Scripts/test-buffer.sh</code> 运行缓冲区压力测试。需要排查音频时钟漂移时可用 Tests/HAL/Compare.c 对比缓冲策略。</li>
-<li>已安装驱动时，<code>swift Scripts/inspect-input.swift 1.0.0</code> 只读检查虚拟输入。Scripts/check-defaults.sh、Tests/Audio/WatchIdentity.swift 和 WatchInput.swift 可观察路由与输入运行状态。Tests/Audio/Power.c 可测应用开销。</li>
+<li>已安装驱动时，<code>swift Scripts/inspect-input.swift 1.0.1</code> 只读检查虚拟输入。Scripts/check-defaults.sh、Tests/Audio/WatchIdentity.swift 和 WatchInput.swift 可观察路由与输入运行状态。Tests/Audio/Power.c 可测应用开销。</li>
 <li><code>./Scripts/test-live.sh</code> 会实际使用虚拟输入。仅在明确安排的本机测试中使用，先暂停应用并停止听写。</li>
 </ul>
-
 </section>
 
 <section id="agents">
-<div class="kicker">04　/　For Agents</div><h1 id="agents-pressmic--for-agents">PressMic · For Agents</h1><div class="agentbar"><button id="copyguide" type="button">复制 Markdown 全文</button><small id="copystate" role="status">可直接粘贴给 AI 编程助手</small></div><textarea aria-label="For Agents 原文" id="agenttext" readonly hidden># PressMic · For Agents
+<div class="kicker">04　/　For Agents</div><h1 id="agents-豆键--for-agents">豆键 · For Agents</h1><div class="agentbar"><button id="copyguide" type="button">复制 Markdown 全文</button><small id="copystate" role="status">可直接粘贴给 AI 编程助手</small></div><textarea aria-label="For Agents 原文" id="agenttext" readonly hidden># 豆键 · For Agents
 
 [仓库入口](../AGENTS.md) · [用户指南](../DOCS.md) · [设备证据](Devices.md) · [上游与许可](../NOTICE.md)
 
@@ -431,7 +434,7 @@ header span a{white-space:nowrap}.agentbar,.agentlinks{display:flex;flex-wrap:wr
 
 ### 先确认用户用的是哪一份
 
-从项目根目录执行。以下命令只读，不会启动 PressMic、申请权限或改变音频路由。
+从项目根目录执行。以下命令只读，不会启动豆键、申请权限或改变音频路由。
 
 ```sh
 git status --short --branch
@@ -440,25 +443,27 @@ sw_vers -productVersion
 uname -m
 xcrun swiftc --version
 xcrun --sdk macosx --show-sdk-version
-for app in Resources build/Products.noindex/PressMic.app/Contents /Applications/PressMic.app/Contents; do
+for app in Resources build/Products.noindex/DouKey.app/Contents /Applications/DouKey.app/Contents /Applications/PressMic.app/Contents; do
     if [ -f "$app/Info.plist" ]; then
         printf '%s  ' "$app"
         plutil -extract CFBundleShortVersionString raw "$app/Info.plist"
     fi
 done
-pgrep -x PressMic | while read -r pid; do ps -p "$pid" -o comm=; done
+pgrep -x 'DouKey|PressMic' | while read -r pid; do ps -p "$pid" -o comm=; done
 ```
 
-依次核对源码、构建产物、已安装应用和运行路径。进程没有输出时，当前未找到名为 `PressMic` 的进程。同一版本号可对应不同构建。旧进程仍在运行时，先确认实际启动的副本，再判断修复是否生效。解压的源码 ZIP 可能没有 `.git`，仍可构建。
+依次核对源码、构建产物、已安装应用和运行路径。进程没有输出时，当前未找到名为 `DouKey` 或 `PressMic` 的进程。同一版本号可对应不同构建。旧进程仍在运行时，先确认实际启动的副本，再判断修复是否生效。解压的源码 ZIP 可能没有 `.git`，仍可构建。
+
+从 PressMic 升级时保留 `local.pressmic`、驱动标识和 `PressMicInput.driver` 路径，避免生成第二套偏好设置或虚拟设备。应用显示名为「豆键」，可执行文件名为 `DouKey`。
 
 ### 选择连接方式
 
-| 用户手里的设备 | PressMic 模式 | 豆包读取的音源 | PressMic 需要的权限 |
+| 用户手里的设备 | 豆键模式 | 豆包读取的音源 | 豆键需要的权限 |
 | --- | --- | --- | --- |
 | 一套 USB 接收器 | USB 直连豆包 `.usbDirect` | 接收器的实际名称 | 输入监控、辅助功能 |
-| 蓝牙直连 Mic Mini 或 Mini 2 | 仅蓝牙 `.bluetooth` | PressMic 听写麦克风 | 蓝牙、辅助功能 |
-| 蓝牙和 USB 交替使用 | 蓝牙优先 `.automatic` | PressMic 听写麦克风 | 按实际使用的链路授权 |
-| USB 声音经虚拟输入转发 | USB 转接至虚拟麦克风 `.usb` | PressMic 听写麦克风 | 输入监控、麦克风、辅助功能 |
+| 蓝牙直连 Mic Mini 或 Mini 2 | 仅蓝牙 `.bluetooth` | 豆键听写麦克风 | 蓝牙、辅助功能 |
+| 蓝牙和 USB 交替使用 | 蓝牙优先 `.automatic` | 豆键听写麦克风 | 按实际使用的链路授权 |
+| USB 声音经虚拟输入转发 | USB 转接至虚拟麦克风 `.usb` | 豆键听写麦克风 | 输入监控、麦克风、辅助功能 |
 
 - 有接收器时优先试 USB 直连。豆包自行申请麦克风权限。其他三种模式需要配套虚拟输入，安装步骤见[用户指南](../DOCS.md#安装虚拟麦克风)。
 - 用户要求安装时，从 `Resources/Info.plist` 读取应用版本传给 `Deploy`。驱动版本另见 `Driver/Info.plist` 和 `VM_DRIVER_VERSION`，两者应一致。安装器会写入 `/Applications` 和系统 HAL 目录并请求管理员授权。
@@ -475,12 +480,12 @@ swift Scripts/inspect-input.swift "$(plutil -extract CFBundleShortVersionString 
 | 观察 | 下一步 |
 | --- | --- |
 | 键盘右 Option 无法唤起听写 | 检查光标和豆包的「免按模式」。两边默认都是右 Option。 |
-| 能唤起听写但没有文字 | 核对豆包里实际选的麦克风、静音和权限。主窗口的「豆包麦克风」是选项提示，无法证明豆包已选中它。 |
+| 能唤起听写但没有文字 | 核对豆包里实际选的麦克风、静音和权限。主窗口的「在豆包中选择」是选项提示，无法证明豆包已选中它。 |
 | 键盘能出字，试按收不到实体键 | 确认按的是发射器配对键。USB 查输入监控、接收器模式和接口匹配。蓝牙查型号、配对状态和通话音频占用。 |
-| 试按显示「单击 · 听写」，正常使用不触发 | 点「完成」退出试按，关闭菜单栏弹窗，结束快捷键录入。检查辅助功能、音频就绪状态和输入焦点。 |
+| 试按显示「实体键 · 单击 · 听写」，正常使用不触发 | 点「完成」退出试按，关闭菜单栏弹窗，结束快捷键录入。检查辅助功能、音频就绪状态和输入焦点。 |
 | 重连后重复触发或误发回车 | 记录当时的连接方式、切换顺序和连击设置。优先用离线测试复现，检查旧手势是否跨越断线或焦点变化。 |
 
-「更多设置 → 复制诊断信息」由 `Hub.diagnosticSummary` 生成。USB 行里，`audio true` 表示识别到候选音源，`HID live` 表示匹配到按键接口，`button true` 表示本次连接收到过按下事件。确认出字仍需在文稿中完整听写。屏幕模拟按键、测试夹具和前身版本的结果都不能代替本版实测。
+「更多设置 → 复制诊断信息」由 `Hub.diagnosticSummary` 生成。USB 行里，「已找到音源」表示识别到候选输入，「HID 已匹配」表示找到了按键接口，「已收到实体按键」表示本次连接收到过按下事件。确认出字仍需在文稿中完整听写。屏幕模拟按键、测试夹具和前身版本的结果都不能代替本版实测。
 
 ## 代码与数据流
 
@@ -531,38 +536,39 @@ swift test --disable-keychain --no-parallel --filter 'doubaoOpensOnceAndHandsOff
 
 ## 交付前核对
 
-- **构建**　Apple 芯片 Mac、macOS 26+、Swift 6.2+、macOS SDK 26+。普通账号运行 `./Scripts/build.sh`，生成 `build/Products.noindex/PressMic.app`、`build/Delivery.noindex/` 和 `dist/PressMic.zip`。发布构建由 [compile-release.sh](../Scripts/compile-release.sh) 单独编译。新增源文件目录或依赖时同时检查它和 `Package.swift`。
+- **构建**　Apple 芯片 Mac、macOS 26+、Swift 6.2+、macOS SDK 26+。普通账号运行 `./Scripts/build.sh`，生成 `build/Products.noindex/DouKey.app`、`build/Delivery.noindex/` 和 `dist/DouKey.zip`。发布构建由 [compile-release.sh](../Scripts/compile-release.sh) 单独编译。新增源文件目录或依赖时同时检查它和 `Package.swift`。
 - **离线发布检查**　`./Scripts/verify.sh` 检查 Swift 测试、模拟驱动主机、交付包、签名、依赖和安装器临时目录操作。`--full` 还会运行缓冲区压力测试、优化构建测试，以及 AddressSanitizer 和 ThreadSanitizer 检查。默认本地签名通过不能证明已完成 Developer ID 签名或 Apple 公证。
 - **实机操作**　按用户要求区分安装、卸载、实机测试和发布。`./Scripts/test-live.sh` 会使用真实虚拟输入，只在明确安排实机测试、驱动已加载、应用已暂停且听写停止时运行。离线验证无需执行它。
 - **交付说明**　写清改了什么、运行了哪些检查、实际通过多少项，哪些设备或环节仍未验证。诊断信息先脱敏。不要提交设备地址、序列号、原始录音、文稿、凭据、日志或构建目录。第三方代码和署名遵循 [NOTICE](../NOTICE.md)。
 </textarea><div class="agentlinks"><a href="#agents-安装与排障">安装与排障</a><a href="#agents-代码与数据流">代码与数据流</a><a href="#agents-按任务选择测试">按任务选择测试</a><a href="#agents-交付前核对">交付前核对</a></div>
-<p><a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/AGENTS.md">仓库入口</a> · <a href="#guide">用户指南</a> · <a href="#device">设备证据</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/NOTICE.md">上游与许可</a></p>
+<p><a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/AGENTS.md">仓库入口</a> · <a href="#guide">用户指南</a> · <a href="#device">设备证据</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/NOTICE.md">上游与许可</a></p>
 <p>用户要安装或恢复听写时，从下面的排查步骤开始。要修改行为时，先看<a href="#agents-代码与数据流">代码与数据流</a>，再按问题<a href="#agents-按任务选择测试">选择测试</a>。</p>
 <h2 id="agents-安装与排障">安装与排障</h2>
 <h3 id="agents-先确认用户用的是哪一份">先确认用户用的是哪一份</h3>
-<p>从项目根目录执行。以下命令只读，不会启动 PressMic、申请权限或改变音频路由。</p>
+<p>从项目根目录执行。以下命令只读，不会启动豆键、申请权限或改变音频路由。</p>
 <pre class="sh"><code>git status --short --branch
 git log -1 --oneline
 sw_vers -productVersion
 uname -m
 xcrun swiftc --version
 xcrun --sdk macosx --show-sdk-version
-for app in Resources build/Products.noindex/PressMic.app/Contents /Applications/PressMic.app/Contents; do
+for app in Resources build/Products.noindex/DouKey.app/Contents /Applications/DouKey.app/Contents /Applications/PressMic.app/Contents; do
     if [ -f &quot;$app/Info.plist&quot; ]; then
         printf &#39;%s  &#39; &quot;$app&quot;
         plutil -extract CFBundleShortVersionString raw &quot;$app/Info.plist&quot;
     fi
 done
-pgrep -x PressMic | while read -r pid; do ps -p &quot;$pid&quot; -o comm=; done</code></pre>
-<p>依次核对源码、构建产物、已安装应用和运行路径。进程没有输出时，当前未找到名为 <code>PressMic</code> 的进程。同一版本号可对应不同构建。旧进程仍在运行时，先确认实际启动的副本，再判断修复是否生效。解压的源码 ZIP 可能没有 <code>.git</code>，仍可构建。</p>
+pgrep -x &#39;DouKey|PressMic&#39; | while read -r pid; do ps -p &quot;$pid&quot; -o comm=; done</code></pre>
+<p>依次核对源码、构建产物、已安装应用和运行路径。进程没有输出时，当前未找到名为 <code>DouKey</code> 或 <code>PressMic</code> 的进程。同一版本号可对应不同构建。旧进程仍在运行时，先确认实际启动的副本，再判断修复是否生效。解压的源码 ZIP 可能没有 <code>.git</code>，仍可构建。</p>
+<p>从 PressMic 升级时保留 <code>local.pressmic</code>、驱动标识和 <code>PressMicInput.driver</code> 路径，避免生成第二套偏好设置或虚拟设备。应用显示名为「豆键」，可执行文件名为 <code>DouKey</code>。</p>
 <h3 id="agents-选择连接方式">选择连接方式</h3>
 <div class="scroll"><table>
 <thead>
 <tr>
 <th>用户手里的设备</th>
-<th>PressMic 模式</th>
+<th>豆键模式</th>
 <th>豆包读取的音源</th>
-<th>PressMic 需要的权限</th>
+<th>豆键需要的权限</th>
 </tr>
 </thead>
 <tbody>
@@ -575,19 +581,19 @@ pgrep -x PressMic | while read -r pid; do ps -p &quot;$pid&quot; -o comm=; done<
 <tr>
 <td>蓝牙直连 Mic Mini 或 Mini 2</td>
 <td>仅蓝牙 <code>.bluetooth</code></td>
-<td>PressMic 听写麦克风</td>
+<td>豆键听写麦克风</td>
 <td>蓝牙、辅助功能</td>
 </tr>
 <tr>
 <td>蓝牙和 USB 交替使用</td>
 <td>蓝牙优先 <code>.automatic</code></td>
-<td>PressMic 听写麦克风</td>
+<td>豆键听写麦克风</td>
 <td>按实际使用的链路授权</td>
 </tr>
 <tr>
 <td>USB 声音经虚拟输入转发</td>
 <td>USB 转接至虚拟麦克风 <code>.usb</code></td>
-<td>PressMic 听写麦克风</td>
+<td>豆键听写麦克风</td>
 <td>输入监控、麦克风、辅助功能</td>
 </tr>
 </tbody>
@@ -614,14 +620,14 @@ pgrep -x PressMic | while read -r pid; do ps -p &quot;$pid&quot; -o comm=; done<
 </tr>
 <tr>
 <td>能唤起听写但没有文字</td>
-<td>核对豆包里实际选的麦克风、静音和权限。主窗口的「豆包麦克风」是选项提示，无法证明豆包已选中它。</td>
+<td>核对豆包里实际选的麦克风、静音和权限。主窗口的「在豆包中选择」是选项提示，无法证明豆包已选中它。</td>
 </tr>
 <tr>
 <td>键盘能出字，试按收不到实体键</td>
 <td>确认按的是发射器配对键。USB 查输入监控、接收器模式和接口匹配。蓝牙查型号、配对状态和通话音频占用。</td>
 </tr>
 <tr>
-<td>试按显示「单击 · 听写」，正常使用不触发</td>
+<td>试按显示「实体键 · 单击 · 听写」，正常使用不触发</td>
 <td>点「完成」退出试按，关闭菜单栏弹窗，结束快捷键录入。检查辅助功能、音频就绪状态和输入焦点。</td>
 </tr>
 <tr>
@@ -630,7 +636,7 @@ pgrep -x PressMic | while read -r pid; do ps -p &quot;$pid&quot; -o comm=; done<
 </tr>
 </tbody>
 </table></div>
-<p>「更多设置 → 复制诊断信息」由 <code>Hub.diagnosticSummary</code> 生成。USB 行里，<code>audio true</code> 表示识别到候选音源，<code>HID live</code> 表示匹配到按键接口，<code>button true</code> 表示本次连接收到过按下事件。确认出字仍需在文稿中完整听写。屏幕模拟按键、测试夹具和前身版本的结果都不能代替本版实测。</p>
+<p>「更多设置 → 复制诊断信息」由 <code>Hub.diagnosticSummary</code> 生成。USB 行里，「已找到音源」表示识别到候选输入，「HID 已匹配」表示找到了按键接口，「已收到实体按键」表示本次连接收到过按下事件。确认出字仍需在文稿中完整听写。屏幕模拟按键、测试夹具和前身版本的结果都不能代替本版实测。</p>
 <h2 id="agents-代码与数据流">代码与数据流</h2>
 <h3 id="agents-从症状找到入口">从症状找到入口</h3>
 <div class="scroll"><table>
@@ -644,37 +650,37 @@ pgrep -x PressMic | while read -r pid; do ps -p &quot;$pid&quot; -o comm=; done<
 <tbody>
 <tr>
 <td>启动、菜单、窗口、豆包设置</td>
-<td><a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/Sources/MenuApp/App.swift">App.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/Sources/MenuApp/Panel.swift">Panel.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/Sources/MenuApp/SettingsView.swift">SettingsView.swift</a></td>
+<td><a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Sources/MenuApp/App.swift">App.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Sources/MenuApp/Panel.swift">Panel.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Sources/MenuApp/SettingsView.swift">SettingsView.swift</a></td>
 <td>打开豆包设置成功后收起自己的窗口。避免延迟激活抢回焦点。外部切换窗口时保留试按隔离。</td>
 </tr>
 <tr>
 <td>连接选择与生命周期</td>
-<td><a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/Sources/MenuApp/Hub.swift">Hub.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/Sources/MenuApp/WakePlan.swift">WakePlan.swift</a></td>
+<td><a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Sources/MenuApp/Hub.swift">Hub.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Sources/MenuApp/WakePlan.swift">WakePlan.swift</a></td>
 <td><code>refresh()</code> 更新设备和权限，<code>sync()</code> 选择按键来源，<code>updateStream()</code> 决定音频转发。</td>
 </tr>
 <tr>
 <td>型号与蓝牙协议</td>
-<td><a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/Sources/RemoteCore/Microphone.swift">Microphone.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/Sources/RemoteCore/MiniName.swift">MiniName.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/Sources/MenuApp/Bluetooth.swift">Bluetooth.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/Sources/RemoteCore/Radio.swift">Radio.swift</a></td>
+<td><a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Sources/RemoteCore/Microphone.swift">Microphone.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Sources/RemoteCore/MiniName.swift">MiniName.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Sources/MenuApp/Bluetooth.swift">Bluetooth.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Sources/RemoteCore/Radio.swift">Radio.swift</a></td>
 <td>区分型号名称、串口服务和有效报告。Mic Mini 2 与 Mic 2 是不同设备。</td>
 </tr>
 <tr>
 <td>USB 接收器</td>
-<td><a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/Sources/MenuApp/USB.swift">USB.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/Sources/MenuApp/ReceiverAudio.swift">ReceiverAudio.swift</a></td>
+<td><a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Sources/MenuApp/USB.swift">USB.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Sources/MenuApp/ReceiverAudio.swift">ReceiverAudio.swift</a></td>
 <td>区分 HID 按键和物理音源。候选不唯一时停止匹配，不能按产品 ID 猜发射器型号。</td>
 </tr>
 <tr>
 <td>手势与快捷键</td>
-<td><a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/Sources/RemoteCore/Gestures.swift">Gestures.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/Sources/MenuApp/Interaction.swift">Interaction.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/Sources/RemoteCore/Shortcut.swift">Shortcut.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/Sources/MenuApp/Keyboard.swift">Keyboard.swift</a></td>
+<td><a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Sources/RemoteCore/Gestures.swift">Gestures.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Sources/MenuApp/Interaction.swift">Interaction.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Sources/RemoteCore/Shortcut.swift">Shortcut.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Sources/MenuApp/Keyboard.swift">Keyboard.swift</a></td>
 <td>按下时记住焦点，发送前复核。试按、菜单展开或录入快捷键时禁止发送。</td>
 </tr>
 <tr>
 <td>音源与默认设备</td>
-<td><a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/Sources/MenuApp/AudioRoutes.swift">AudioRoutes.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/Sources/MenuApp/InputComponent.swift">InputComponent.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/Sources/MenuApp/InputPriority.swift">InputPriority.swift</a></td>
+<td><a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Sources/MenuApp/AudioRoutes.swift">AudioRoutes.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Sources/MenuApp/InputComponent.swift">InputComponent.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Sources/MenuApp/InputPriority.swift">InputPriority.swift</a></td>
 <td>区分已安装、已加载、可写和有客户端读取。只有用户开启优先策略时才调整系统默认设备。</td>
 </tr>
 <tr>
 <td>音频处理与虚拟输入</td>
-<td><a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/Sources/MenuApp/StreamWorker.swift">StreamWorker.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/Sources/MenuApp/AudioWriter.swift">AudioWriter.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/Sources/MicAudio/MicAudio.c">MicAudio.c</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/Driver/PressMicInput.c">PressMicInput.c</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/Driver/Buffer.h">Buffer.h</a></td>
+<td><a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Sources/MenuApp/StreamWorker.swift">StreamWorker.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Sources/MenuApp/AudioWriter.swift">AudioWriter.swift</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Sources/MicAudio/MicAudio.c">MicAudio.c</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Driver/PressMicInput.c">PressMicInput.c</a> · <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Driver/Buffer.h">Buffer.h</a></td>
 <td>按需解码和写入单声道 48 kHz 浮点音频。切换音源后丢弃旧会话的样本。</td>
 </tr>
 </tbody>
@@ -682,9 +688,9 @@ pgrep -x PressMic | while read -r pid; do ps -p &quot;$pid&quot; -o comm=; done<
 <h3 id="agents-两条路径分别验证">两条路径分别验证</h3>
 <p><strong>按键。</strong> <code>Hub.start()</code> 注册蓝牙报告和 USB 边沿回调，只把当前 <code>link</code> 的事件交给 <code>Interaction</code>。<code>Hub.prepareControls()</code> 连接识别结果和发送逻辑。<code>Focus.send()</code> 再次检查进程、窗口、输入元素及用户活动。默认单击应立即响应且只触发一次。不要在蓝牙报告中断后靠计时器推断双击发送，第三次按键可能已经丢失。</p>
 <p><strong>声音。</strong> <code>AudioRoutes.Snapshot.canTrigger()</code> 判断当前音频条件是否允许触发快捷键，<code>route()</code> 决定是否需要转发。USB 直连有按键和音源时可以听写，<code>stream == nil</code> 符合预期。虚拟输入待机也可以没有流。保持蓝牙按键解析可用，等有读取端时再解码声音。</p>
-<p><strong>新增设备。</strong> 先对照<a href="#device">设备记录</a>和<a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/Docs/MicMiniConstraints.json">协议约束</a>。为匹配成功、相似名称误匹配、多个候选或缺少按键接口等情况补测试。记录发射器、接收器、固件和连接方式，分别说明实体键、声音、出字及重连结果。没有实测证据的组合保留「待实测」。</p>
+<p><strong>新增设备。</strong> 先对照<a href="#device">设备记录</a>和<a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Docs/MicMiniConstraints.json">协议约束</a>。为匹配成功、相似名称误匹配、多个候选或缺少按键接口等情况补测试。记录发射器、接收器、固件和连接方式，分别说明实体键、声音、出字及重连结果。没有实测证据的组合保留「待实测」。</p>
 <h2 id="agents-按任务选择测试">按任务选择测试</h2>
-<p><a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/Package.swift">Package.swift</a> 定义 Swift 6.2 工程和两个 Swift 测试目标。<code>MenuApp</code> 默认隔离到 <code>MainActor</code>。时序测试按顺序执行，避免争用主线程。先用 <code>swift test --disable-keychain list</code> 查实际测试名，再按函数名筛选。下面是两组可独立运行的例子。</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Package.swift">Package.swift</a> 定义 Swift 6.2 工程和两个 Swift 测试目标。<code>MenuApp</code> 默认隔离到 <code>MainActor</code>。时序测试按顺序执行，避免争用主线程。先用 <code>swift test --disable-keychain list</code> 查实际测试名，再按函数名筛选。下面是两组可独立运行的例子。</p>
 <p><strong>试按、USB 单击去重和直连音频</strong></p>
 <pre class="sh"><code>swift test --disable-keychain --no-parallel --filter &#39;offlinePracticeRemainsIsolated|immediateUSBPressRequiresFreshEdgeAndIgnoresBounce|directUSBNeedsAReceiverAndButtonButNoDriverAndNeverForwardsAudio&#39;</code></pre>
 <p><strong>打开豆包设置与窗口焦点</strong></p>
@@ -700,11 +706,11 @@ pgrep -x PressMic | while read -r pid; do ps -p &quot;$pid&quot; -o comm=; done<
 <tbody>
 <tr>
 <td>型号、协议、手势</td>
-<td><a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/tree/main/Tests/RemoteCoreTests">RemoteCoreTests</a> 中的 <code>HardwareTests</code>、<code>RadioTests</code>、<code>ClicksTests</code>、<code>ShortcutTests</code>。可用 <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/tree/main/Tests/RadioFixtures">RadioFixtures</a> 构造设备报告。</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/tree/main/Tests/RemoteCoreTests">RemoteCoreTests</a> 中的 <code>HardwareTests</code>、<code>RadioTests</code>、<code>ClicksTests</code>、<code>ShortcutTests</code>。可用 <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/tree/main/Tests/RadioFixtures">RadioFixtures</a> 构造设备报告。</td>
 </tr>
 <tr>
 <td>重连、焦点、音频切换</td>
-<td><a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/tree/main/Tests/MenuAppTests">MenuAppTests</a> 中的 <code>ReconnectTests</code>、<code>InteractionTests</code>、<code>KeyboardTests</code>、<code>RouteTests</code>、<code>StreamTests</code>。重点查断线时的未完成手势和迟到的音频。</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/tree/main/Tests/MenuAppTests">MenuAppTests</a> 中的 <code>ReconnectTests</code>、<code>InteractionTests</code>、<code>KeyboardTests</code>、<code>RouteTests</code>、<code>StreamTests</code>。重点查断线时的未完成手势和迟到的音频。</td>
 </tr>
 <tr>
 <td>HAL 驱动、缓冲区</td>
@@ -718,12 +724,11 @@ pgrep -x PressMic | while read -r pid; do ps -p &quot;$pid&quot; -o comm=; done<
 </table></div>
 <h2 id="agents-交付前核对">交付前核对</h2>
 <ul>
-<li><strong>构建</strong>　Apple 芯片 Mac、macOS 26+、Swift 6.2+、macOS SDK 26+。普通账号运行 <code>./Scripts/build.sh</code>，生成 <code>build/Products.noindex/PressMic.app</code>、<code>build/Delivery.noindex/</code> 和 <code>dist/PressMic.zip</code>。发布构建由 <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/Scripts/compile-release.sh">compile-release.sh</a> 单独编译。新增源文件目录或依赖时同时检查它和 <code>Package.swift</code>。</li>
+<li><strong>构建</strong>　Apple 芯片 Mac、macOS 26+、Swift 6.2+、macOS SDK 26+。普通账号运行 <code>./Scripts/build.sh</code>，生成 <code>build/Products.noindex/DouKey.app</code>、<code>build/Delivery.noindex/</code> 和 <code>dist/DouKey.zip</code>。发布构建由 <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/Scripts/compile-release.sh">compile-release.sh</a> 单独编译。新增源文件目录或依赖时同时检查它和 <code>Package.swift</code>。</li>
 <li><strong>离线发布检查</strong>　<code>./Scripts/verify.sh</code> 检查 Swift 测试、模拟驱动主机、交付包、签名、依赖和安装器临时目录操作。<code>--full</code> 还会运行缓冲区压力测试、优化构建测试，以及 AddressSanitizer 和 ThreadSanitizer 检查。默认本地签名通过不能证明已完成 Developer ID 签名或 Apple 公证。</li>
 <li><strong>实机操作</strong>　按用户要求区分安装、卸载、实机测试和发布。<code>./Scripts/test-live.sh</code> 会使用真实虚拟输入，只在明确安排实机测试、驱动已加载、应用已暂停且听写停止时运行。离线验证无需执行它。</li>
-<li><strong>交付说明</strong>　写清改了什么、运行了哪些检查、实际通过多少项，哪些设备或环节仍未验证。诊断信息先脱敏。不要提交设备地址、序列号、原始录音、文稿、凭据、日志或构建目录。第三方代码和署名遵循 <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/PressMic/blob/main/NOTICE.md">NOTICE</a>。</li>
+<li><strong>交付说明</strong>　写清改了什么、运行了哪些检查、实际通过多少项，哪些设备或环节仍未验证。诊断信息先脱敏。不要提交设备地址、序列号、原始录音、文稿、凭据、日志或构建目录。第三方代码和署名遵循 <a target="_blank" rel="noopener" href="https://github.com/DevEverything01/DouKey/blob/main/NOTICE.md">NOTICE</a>。</li>
 </ul>
-
 </section>
 
 </article>

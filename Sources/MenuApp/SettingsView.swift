@@ -128,7 +128,7 @@ private struct DeviceView: View {
                     }
                     Divider()
                     HStack {
-                        Text("豆包麦克风").fixedSize()
+                        Text("在豆包中选择").fixedSize()
                         Spacer()
                         Text(hub.doubaoSource).foregroundStyle(.secondary)
                             .lineLimit(1).truncationMode(.middle).help(hub.doubaoSource)
@@ -145,7 +145,7 @@ private struct DeviceView: View {
                         .frame(height: 42).contentShape(.rect)
                     }
                     .buttonStyle(.plain)
-                    .help("修改快捷键")
+                    .help("点按修改。请在豆包的「语音输入」中为免按模式设置相同的快捷键。")
                 }
                 .padding(.horizontal, 14)
                 .background(Color(nsColor: .controlBackgroundColor), in: .rect(cornerRadius: 14))
@@ -186,7 +186,7 @@ private struct PreferencesView: View {
                             hub.editing = hub.editing == gesture ? nil : gesture
                         } label: {
                             if hub.editing == gesture {
-                                Text("按下快捷键…").foregroundStyle(.tint)
+                                Text("请按新快捷键…").foregroundStyle(.tint)
                             } else {
                                 Keycaps(shortcut: hub.bindings[gesture])
                             }
@@ -219,9 +219,9 @@ private struct PreferencesView: View {
                 if let issue = hub.shortcutIssue {
                     Label(issue, systemImage: "exclamationmark.triangle")
                 } else if hub.editing != nil {
-                    Text("按下组合键或轻点修饰键，Esc 取消。")
+                    Text("按下组合键，或轻按一次修饰键。按 Esc 取消。")
                 } else {
-                    Text(hub.allowMultiTap ? "连击会延后听写。部分发射器双击会切换连接模式。" : "点击键帽修改快捷键。豆包免按模式需设为相同按键。")
+                    Text(hub.allowMultiTap ? "双击可能直接发送消息或切换连接模式。开启连击后，单击听写会稍慢。" : "点键帽修改。豆包「免按模式」需使用相同的快捷键。")
                 }
             }
             Section {
@@ -234,7 +234,7 @@ private struct PreferencesView: View {
                 }
                 LabeledContent("音频", value: hub.streamLabel)
                 HStack {
-                    Text("PressMic \(hub.version)").foregroundStyle(.secondary)
+                    Text("豆键 \(hub.version)").foregroundStyle(.secondary)
                     Spacer()
                     Button("重新连接") { hub.reconnect() }
                     Button("复制诊断信息") { hub.copyDiagnostics() }
@@ -255,12 +255,6 @@ private struct Practice: View {
     let hub: Hub
     @Environment(\.accessibilityReduceMotion) private var reduced
 
-    private var feedback: String {
-        if hub.taps > 0 { return "收到 \(hub.taps) 次按键" }
-        guard let result = hub.result else { return "按下配对键，或点击图标模拟" }
-        return result.label + " · " + (hub.permits(result) ? result.name : "未启用")
-    }
-
     var body: some View {
         VStack(spacing: 14) {
             Button { hub.tap() } label: {
@@ -273,11 +267,13 @@ private struct Practice: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("模拟配对键")
-            Text(feedback).font(.headline)
+            Text(hub.practiceFeedback).font(.headline)
             if let result = hub.result, hub.permits(result) {
                 Keycaps(shortcut: hub.bindings[result])
             }
-            Text("试按不会发送快捷键").font(.callout).foregroundStyle(.secondary)
+            Text(hub.result == nil ? "点图标可模拟按键。试按不会启动听写。" :
+                 hub.simulatedResult ? "这是屏幕模拟。请按实体键检查连接。" : "点「完成」退出试按，再到输入框里听写。")
+                .font(.callout).foregroundStyle(.secondary)
             if hub.stream != nil {
                 ProgressView(value: Double(hub.previewLevel))
                     .frame(width: 130).tint(.green)
@@ -286,7 +282,7 @@ private struct Practice: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .onChange(of: hub.resultIndex) { _, _ in
-            if hub.result != nil { AccessibilityNotification.Announcement(feedback).post() }
+            if hub.result != nil { AccessibilityNotification.Announcement(hub.practiceFeedback).post() }
         }
     }
 }

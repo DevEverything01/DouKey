@@ -3,7 +3,7 @@ import Testing
 @testable import MenuApp
 
 @MainActor @Test func doubaoOpensOnceAndHandsOffOnlyOnSuccess() throws {
-    let domain = "test.PressMic." + UUID().uuidString
+    let domain = "test.DouKey." + UUID().uuidString
     let defaults = try #require(UserDefaults(suiteName: domain))
     defer { defaults.removePersistentDomain(forName: domain) }
     let hub = Hub(defaults: defaults)
@@ -21,7 +21,7 @@ import Testing
 }
 
 @MainActor @Test func onlyDoubaoSettingsDismissesThePanelAndPracticeStaysIsolated() throws {
-    let domain = "test.PressMic." + UUID().uuidString
+    let domain = "test.DouKey." + UUID().uuidString
     let defaults = try #require(UserDefaults(suiteName: domain))
     defer { defaults.removePersistentDomain(forName: domain) }
     let hub = Hub(defaults: defaults)
