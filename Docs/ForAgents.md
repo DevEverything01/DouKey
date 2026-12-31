@@ -1,4 +1,4 @@
-# PressMic · For Agents
+# 豆键 · For Agents
 
 [仓库入口](../AGENTS.md) · [用户指南](../DOCS.md) · [设备证据](Devices.md) · [上游与许可](../NOTICE.md)
 
@@ -8,7 +8,7 @@
 
 ### 先确认用户用的是哪一份
 
-从项目根目录执行。以下命令只读，不会启动 PressMic、申请权限或改变音频路由。
+从项目根目录执行。以下命令只读，不会启动豆键、申请权限或改变音频路由。
 
 ```sh
 git status --short --branch
@@ -17,25 +17,27 @@ sw_vers -productVersion
 uname -m
 xcrun swiftc --version
 xcrun --sdk macosx --show-sdk-version
-for app in Resources build/Products.noindex/PressMic.app/Contents /Applications/PressMic.app/Contents; do
+for app in Resources build/Products.noindex/DouKey.app/Contents /Applications/DouKey.app/Contents /Applications/PressMic.app/Contents; do
     if [ -f "$app/Info.plist" ]; then
         printf '%s  ' "$app"
         plutil -extract CFBundleShortVersionString raw "$app/Info.plist"
     fi
 done
-pgrep -x PressMic | while read -r pid; do ps -p "$pid" -o comm=; done
+pgrep -x 'DouKey|PressMic' | while read -r pid; do ps -p "$pid" -o comm=; done
 ```
 
-依次核对源码、构建产物、已安装应用和运行路径。进程没有输出时，当前未找到名为 `PressMic` 的进程。同一版本号可对应不同构建。旧进程仍在运行时，先确认实际启动的副本，再判断修复是否生效。解压的源码 ZIP 可能没有 `.git`，仍可构建。
+依次核对源码、构建产物、已安装应用和运行路径。进程没有输出时，当前未找到名为 `DouKey` 或 `PressMic` 的进程。同一版本号可对应不同构建。旧进程仍在运行时，先确认实际启动的副本，再判断修复是否生效。解压的源码 ZIP 可能没有 `.git`，仍可构建。
+
+从 PressMic 升级时保留 `local.pressmic`、驱动标识和 `PressMicInput.driver` 路径，避免生成第二套偏好设置或虚拟设备。应用显示名为「豆键」，可执行文件名为 `DouKey`。
 
 ### 选择连接方式
 
-| 用户手里的设备 | PressMic 模式 | 豆包读取的音源 | PressMic 需要的权限 |
+| 用户手里的设备 | 豆键模式 | 豆包读取的音源 | 豆键需要的权限 |
 | --- | --- | --- | --- |
 | 一套 USB 接收器 | USB 直连豆包 `.usbDirect` | 接收器的实际名称 | 输入监控、辅助功能 |
-| 蓝牙直连 Mic Mini 或 Mini 2 | 仅蓝牙 `.bluetooth` | PressMic 听写麦克风 | 蓝牙、辅助功能 |
-| 蓝牙和 USB 交替使用 | 蓝牙优先 `.automatic` | PressMic 听写麦克风 | 按实际使用的链路授权 |
-| USB 声音经虚拟输入转发 | USB 转接至虚拟麦克风 `.usb` | PressMic 听写麦克风 | 输入监控、麦克风、辅助功能 |
+| 蓝牙直连 Mic Mini 或 Mini 2 | 仅蓝牙 `.bluetooth` | 豆键听写麦克风 | 蓝牙、辅助功能 |
+| 蓝牙和 USB 交替使用 | 蓝牙优先 `.automatic` | 豆键听写麦克风 | 按实际使用的链路授权 |
+| USB 声音经虚拟输入转发 | USB 转接至虚拟麦克风 `.usb` | 豆键听写麦克风 | 输入监控、麦克风、辅助功能 |
 
 - 有接收器时优先试 USB 直连。豆包自行申请麦克风权限。其他三种模式需要配套虚拟输入，安装步骤见[用户指南](../DOCS.md#安装虚拟麦克风)。
 - 用户要求安装时，从 `Resources/Info.plist` 读取应用版本传给 `Deploy`。驱动版本另见 `Driver/Info.plist` 和 `VM_DRIVER_VERSION`，两者应一致。安装器会写入 `/Applications` 和系统 HAL 目录并请求管理员授权。
@@ -52,12 +54,12 @@ swift Scripts/inspect-input.swift "$(plutil -extract CFBundleShortVersionString 
 | 观察 | 下一步 |
 | --- | --- |
 | 键盘右 Option 无法唤起听写 | 检查光标和豆包的「免按模式」。两边默认都是右 Option。 |
-| 能唤起听写但没有文字 | 核对豆包里实际选的麦克风、静音和权限。主窗口的「豆包麦克风」是选项提示，无法证明豆包已选中它。 |
+| 能唤起听写但没有文字 | 核对豆包里实际选的麦克风、静音和权限。主窗口的「在豆包中选择」是选项提示，无法证明豆包已选中它。 |
 | 键盘能出字，试按收不到实体键 | 确认按的是发射器配对键。USB 查输入监控、接收器模式和接口匹配。蓝牙查型号、配对状态和通话音频占用。 |
-| 试按显示「单击 · 听写」，正常使用不触发 | 点「完成」退出试按，关闭菜单栏弹窗，结束快捷键录入。检查辅助功能、音频就绪状态和输入焦点。 |
+| 试按显示「实体键 · 单击 · 听写」，正常使用不触发 | 点「完成」退出试按，关闭菜单栏弹窗，结束快捷键录入。检查辅助功能、音频就绪状态和输入焦点。 |
 | 重连后重复触发或误发回车 | 记录当时的连接方式、切换顺序和连击设置。优先用离线测试复现，检查旧手势是否跨越断线或焦点变化。 |
 
-「更多设置 → 复制诊断信息」由 `Hub.diagnosticSummary` 生成。USB 行里，`audio true` 表示识别到候选音源，`HID live` 表示匹配到按键接口，`button true` 表示本次连接收到过按下事件。确认出字仍需在文稿中完整听写。屏幕模拟按键、测试夹具和前身版本的结果都不能代替本版实测。
+「更多设置 → 复制诊断信息」由 `Hub.diagnosticSummary` 生成。USB 行里，「已找到音源」表示识别到候选输入，「HID 已匹配」表示找到了按键接口，「已收到实体按键」表示本次连接收到过按下事件。确认出字仍需在文稿中完整听写。屏幕模拟按键、测试夹具和前身版本的结果都不能代替本版实测。
 
 ## 代码与数据流
 
@@ -108,7 +110,7 @@ swift test --disable-keychain --no-parallel --filter 'doubaoOpensOnceAndHandsOff
 
 ## 交付前核对
 
-- **构建**　Apple 芯片 Mac、macOS 26+、Swift 6.2+、macOS SDK 26+。普通账号运行 `./Scripts/build.sh`，生成 `build/Products.noindex/PressMic.app`、`build/Delivery.noindex/` 和 `dist/PressMic.zip`。发布构建由 [compile-release.sh](../Scripts/compile-release.sh) 单独编译。新增源文件目录或依赖时同时检查它和 `Package.swift`。
+- **构建**　Apple 芯片 Mac、macOS 26+、Swift 6.2+、macOS SDK 26+。普通账号运行 `./Scripts/build.sh`，生成 `build/Products.noindex/DouKey.app`、`build/Delivery.noindex/` 和 `dist/DouKey.zip`。发布构建由 [compile-release.sh](../Scripts/compile-release.sh) 单独编译。新增源文件目录或依赖时同时检查它和 `Package.swift`。
 - **离线发布检查**　`./Scripts/verify.sh` 检查 Swift 测试、模拟驱动主机、交付包、签名、依赖和安装器临时目录操作。`--full` 还会运行缓冲区压力测试、优化构建测试，以及 AddressSanitizer 和 ThreadSanitizer 检查。默认本地签名通过不能证明已完成 Developer ID 签名或 Apple 公证。
 - **实机操作**　按用户要求区分安装、卸载、实机测试和发布。`./Scripts/test-live.sh` 会使用真实虚拟输入，只在明确安排实机测试、驱动已加载、应用已暂停且听写停止时运行。离线验证无需执行它。
 - **交付说明**　写清改了什么、运行了哪些检查、实际通过多少项，哪些设备或环节仍未验证。诊断信息先脱敏。不要提交设备地址、序列号、原始录音、文稿、凭据、日志或构建目录。第三方代码和署名遵循 [NOTICE](../NOTICE.md)。

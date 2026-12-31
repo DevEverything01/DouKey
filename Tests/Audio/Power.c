@@ -12,8 +12,8 @@ int main(int argc, char **argv) {
     int span = argc == 3 ? atoi(argv[2]) : 0;
     char path[PROC_PIDPATHINFO_MAXSIZE];
     if (pid < 2 || span < 1 || span > 86400 || proc_pidpath(pid, path, sizeof(path)) <= 0 ||
-        !strstr(path, "/PressMic.app/Contents/MacOS/PressMic")) {
-        fprintf(stderr, "Usage: Power <PressMic PID> <seconds 1..86400>\n");
+        !strstr(path, "/DouKey.app/Contents/MacOS/DouKey")) {
+        fprintf(stderr, "Usage: Power <DouKey PID> <seconds 1..86400>\n");
         return 2;
     }
     mach_timebase_info_data_t f;

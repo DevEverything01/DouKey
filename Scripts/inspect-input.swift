@@ -4,7 +4,7 @@ import Foundation
 
 // Read only the virtual input's public properties. This never starts IO.
 let uid = "local.pressmic.input.v2"
-let name = "PressMic 听写麦克风"
+let name = "豆键听写麦克风"
 let devices = try AudioHardwareSystem.shared.devices.filter { (try? $0.uid) == uid }
 guard let device = devices.first, devices.count == 1 else {
     print("No unique virtual input in Core Audio. Check installation and loading.")

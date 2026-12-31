@@ -21,8 +21,8 @@ final class USB {
 
         var summary: String {
             switch self {
-            case .missing: "missing"
-            case .multiple: "multiple"
+            case .missing: "未连接"
+            case .multiple: "多个接收器"
             case .single(_, let product, let family): "\(family.rawValue) (\(String(product, radix: 16)))"
             }
         }

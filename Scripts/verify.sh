@@ -37,16 +37,17 @@ swift test --disable-keychain --no-parallel
 (cd dist && shasum -a 256 -c SHA256SUMS)
 stage="$(mktemp -d "$PWD/build/verify.XXXXXXXX")"
 trap 'rm -rf "$stage"' EXIT
-ditto -x -k dist/PressMic.zip "$stage"
+ditto -x -k dist/DouKey.zip "$stage"
 delivery="$stage/Delivery.noindex"
 test -s "$delivery/README.txt"
 codesign --verify --strict "$delivery/Deploy"
 ditto -x -k "$delivery/Application.zip" "$stage"
-app="$stage/PressMic.app"
+app="$stage/DouKey.app"
 resources="$app/Contents/Resources"
 codesign --verify --deep --strict "$app"
-for key in CFBundleDisplayName CFBundleName CFBundleExecutable; do
-    test "$(plutil -extract "$key" raw "$app/Contents/Info.plist")" = PressMic
+test "$(plutil -extract CFBundleDisplayName raw "$app/Contents/Info.plist")" = 豆键
+for key in CFBundleName CFBundleExecutable; do
+    test "$(plutil -extract "$key" raw "$app/Contents/Info.plist")" = DouKey
 done
 test "$(plutil -extract LSUIElement raw "$app/Contents/Info.plist")" = true
 test "$(plutil -extract CFBundleIconFile raw "$app/Contents/Info.plist")" = AppIcon.icns
@@ -61,7 +62,7 @@ for side in 16 32 128 256 512; do
             '/pixel(Width|Height):/ {if ($2 != expected) exit 1; ++n} END{if (n!=2) exit 1}'
     done
 done
-cmp "$app/Contents/MacOS/PressMic" build/Products.noindex/PressMic.app/Contents/MacOS/PressMic
+cmp "$app/Contents/MacOS/DouKey" build/Products.noindex/DouKey.app/Contents/MacOS/DouKey
 cmp "$resources/LICENSE.txt" LICENSE
 cmp "$resources/NOTICE.md" NOTICE.md
 test "$(plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist")" = local.pressmic
@@ -75,7 +76,7 @@ test "$(cat "$delivery/Driver.version")" = "$(plutil -extract CFBundleShortVersi
 # Test the real file operations against a separately signed older fixture.
 # No changes to /Applications, installed drivers or login items.
 mkdir "$delivery"/{example,fixture}.noindex
-fixture="$delivery/fixture.noindex/PressMic.app"
+fixture="$delivery/fixture.noindex/DouKey.app"
 ditto "$app" "$fixture"
 plutil -replace CFBundleShortVersionString -string 0.0.1 "$fixture/Contents/Info.plist"
 codesign --force --sign - --timestamp=none "$fixture"
@@ -89,10 +90,11 @@ test ! -e "$stage/input/Scripts"
 test "$(ls -A "$stage/input/Payload")" = PressMicInput.driver
 driver="$stage/input/Payload/PressMicInput.driver"
 test "$(plutil -extract CFBundleIdentifier raw "$driver/Contents/Info.plist")" = local.pressmic.input
+test "$(plutil -extract CFBundleName raw "$driver/Contents/Info.plist")" = 豆键听写麦克风
 grep -q 'identifier="local.pressmic.input.pkg"' "$stage/input/PackageInfo"
 codesign --verify --strict "$driver"
 cmp "$driver/Contents/MacOS/PressMicInput" build/PressMicInput.driver/Contents/MacOS/PressMicInput
-for binary in "$delivery/Deploy" "$app/Contents/MacOS/PressMic" "$driver/Contents/MacOS/PressMicInput"; do
+for binary in "$delivery/Deploy" "$app/Contents/MacOS/DouKey" "$driver/Contents/MacOS/PressMicInput"; do
     if LC_ALL=C grep -aqE '/Users/|/private/tmp/|/var/folders/|ScreenCaptureKit' "$binary"; then
         echo "Found a local build path or debug-only dependency in the release" >&2
         exit 1

@@ -5,10 +5,10 @@
     <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
     <key>CFBundleExecutable</key><string>PressMicInput</string>
     <key>CFBundleIdentifier</key><string>local.pressmic.input</string>
-    <key>CFBundleName</key><string>PressMic 听写麦克风</string>
+    <key>CFBundleName</key><string>豆键听写麦克风</string>
     <key>CFBundlePackageType</key><string>BNDL</string>
-    <key>CFBundleShortVersionString</key><string>1.0.0</string>
-    <key>CFBundleVersion</key><string>1</string>
+    <key>CFBundleShortVersionString</key><string>1.0.1</string>
+    <key>CFBundleVersion</key><string>2</string>
     <key>CFBundleSupportedPlatforms</key><array><string>MacOSX</string></array>
     <key>LSMinimumSystemVersion</key><string>26.0</string>
     <key>CFPlugInFactories</key>

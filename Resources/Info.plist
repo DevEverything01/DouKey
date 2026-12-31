@@ -7,11 +7,11 @@
 	<key>CFBundleIdentifier</key>
 	<string>local.pressmic</string>
 	<key>CFBundleName</key>
-	<string>PressMic</string>
+	<string>DouKey</string>
 	<key>CFBundleDisplayName</key>
-	<string>PressMic</string>
+	<string>豆键</string>
 	<key>CFBundleExecutable</key>
-	<string>PressMic</string>
+	<string>DouKey</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon.icns</string>
 	<key>CFBundlePackageType</key>
@@ -23,9 +23,9 @@
 		<string>zh-Hans</string>
 	</array>
 	<key>CFBundleShortVersionString</key>
-	<string>0.1.2</string>
+	<string>0.1.3</string>
 	<key>CFBundleVersion</key>
-	<string>3</string>
+	<string>4</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>26.0</string>
 	<key>LSMultipleInstancesProhibited</key>
@@ -37,12 +37,12 @@
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>监听 Mic Mini 和 Mini 2 配对键。仅当其他应用读取 PressMic 听写麦克风时解码声音。</string>
+	<string>连接 DJI Mic Mini 或 Mini 2，用配对键控制豆包听写。只有应用使用「豆键听写麦克风」时才解码声音。</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>仅在需要 USB 转接时读取选定的接收器，不使用内置麦克风。</string>
+	<string>将 USB 接收器的声音转给豆包。USB 直连时，豆键不读取声音。</string>
 	<key>NSAccessibilityUsageDescription</key>
-	<string>使用实体键触发豆包免按快捷键。焦点改变时取消操作。</string>
+	<string>按下配对键时，豆键会向当前输入框发送豆包的免按快捷键。切换窗口后会取消待发送的操作。</string>
 	<key>NSInputMonitoringUsageDescription</key>
-	<string>识别 DJI USB 接收器的消费控制按键，仅匹配指定设备。</string>
+	<string>识别 DJI USB 接收器上报的按键，让你用配对键开始或结束听写。</string>
 </dict>
 </plist>

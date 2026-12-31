@@ -2,9 +2,9 @@
 import PackageDescription
 
 let package = Package(
-    name: "PressMic",
+    name: "DouKey",
     platforms: [.macOS(.v26)],
-    products: [.executable(name: "PressMic", targets: ["MenuApp"])],
+    products: [.executable(name: "DouKey", targets: ["MenuApp"])],
     targets: [
         .target(
             name: "LC3", path: "Vendor/liblc3",
