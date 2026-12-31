@@ -138,6 +138,7 @@ final class Hub {
     }
     var notice: Notice?
     @ObservationIgnored weak var menuWindow: NSWindow?
+    @ObservationIgnored var dismissSettings: () -> Void = {}
     var menuVisible: Bool { menuWindow?.isVisible == true }
     func menuChanged() { input.cancel() }
     var practicing = false {
@@ -331,14 +332,27 @@ final class Hub {
         }
     }
 
-    func openDoubao() {
+    private static let doubaoSettingsID = "com.bytedance.inputmethod.doubaoime.settings"
+
+    private static func launchDoubaoSettings() -> Bool {
         let url = URL(fileURLWithPath: "/Library/Input Methods/DoubaoIme.app/Contents/Applications/DoubaoImeSettings.app")
+        return Bundle(url: url)?.bundleIdentifier == doubaoSettingsID && NSWorkspace.shared.open(url)
+    }
+
+    func openDoubao(launch: @MainActor () -> Bool = Hub.launchDoubaoSettings) {
         input.cancel()
-        guard Bundle(url: url)?.bundleIdentifier == "com.bytedance.inputmethod.doubaoime.settings",
-            NSWorkspace.shared.open(url) else {
+        guard launch() else {
             notice = Notice(title: String(localized: "豆包输入法"), detail: String(localized: "请从输入法菜单打开豆包设置。"))
             return
         }
+        dismissSettings()
+    }
+
+    func applicationActivated(_ bundleID: String?) {
+        input.cancel()
+        // Doubao settings can also open from the input method's own menu.
+        // Never end an isolated practice session on a focus change.
+        if bundleID == Self.doubaoSettingsID && !practicing { dismissSettings() }
     }
 
     func prepareControls() {
@@ -408,9 +422,13 @@ final class Hub {
             }
             observers.append(token)
         }
-        listen(NSWorkspace.didActivateApplicationNotification) { hub in
-            hub.input.cancel()
+        let activation = center.addObserver(forName: NSWorkspace.didActivateApplicationNotification,
+                                            object: nil, queue: .main) { [weak self] event in
+            let app = event.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
+            let bundleID = app?.bundleIdentifier
+            MainActor.assumeIsolated { self?.applicationActivated(bundleID) }
         }
+        observers.append(activation)
         // Locking the console need not put a display to sleep. These
         // notifications complement the workspace sleep and session events.
         for locked in [true, false] {

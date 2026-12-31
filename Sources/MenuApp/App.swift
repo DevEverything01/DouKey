@@ -60,8 +60,11 @@ final class AppController: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        // AppKit can raise an existing window without resetting the current
+        // pane or asking for a second activation.
+        if let window, window.isVisible, !window.isMiniaturized { return true }
         show(.device)
-        return true
+        return false
     }
 
     func show(_ section: Hub.Section) {
@@ -76,7 +79,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSWindowDelegate {
             panel.titleVisibility = .hidden
             panel.titlebarAppearsTransparent = true
             panel.isReleasedWhenClosed = false
-            panel.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]
+            panel.collectionBehavior = [.auxiliary, .fullScreenAuxiliary]
             panel.isMovableByWindowBackground = true
             panel.backgroundColor = .windowBackgroundColor
             panel.delegate = self
@@ -97,23 +100,19 @@ final class AppController: NSObject, NSApplicationDelegate, NSWindowDelegate {
             panel.center()
             panel.setFrameAutosaveName("SettingsFrame")
             window = panel
+            hub.dismissSettings = { [weak panel] in
+                guard let panel, panel.isVisible else { return }
+                panel.close()
+            }
         }
         guard let window else { return }
         window.title = section.title
-        // MenuBarExtra surrenders activation as it dismisses. Bring this
-        // particular window forward even if the previous app is still active.
-        // Never keep a floating level above the user's editor.
+        // Request focus only for this explicit open. A delayed retry can
+        // steal it back after the user has switched to Doubao.
         if window.isMiniaturized { window.deminiaturize(nil) }
         if NSApp.isHidden { NSApp.unhide(nil) }
-        window.orderFrontRegardless()
-        NSApp.activate()
+        if !NSApp.isActive { NSApp.activate() }
         window.makeKeyAndOrderFront(nil)
-        DispatchQueue.main.async { [weak window] in
-            guard let window, window.isVisible, !window.isKeyWindow else { return }
-            NSApp.activate()
-            window.orderFrontRegardless()
-            window.makeKey()
-        }
     }
 
     func windowDidBecomeKey(_ notification: Notification) {
